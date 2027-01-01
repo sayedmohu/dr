@@ -1,0 +1,859 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Room Report</title>
+
+<style>
+:root {
+  --ink:#17212b;
+  --muted:#64748b;
+  --line:#e2e8f0;
+  --bg:#f4f7fb;
+  --white:#fff;
+  --blue:#2457d6;
+  --blue-dark:#1946b5;
+  --green:#16834b;
+  --green-bg:#eaf7ef;
+  --gray-bg:#f1f5f9;
+  --shadow:0 8px 28px rgba(15,23,42,.07);
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:Arial,Helvetica,sans-serif;
+}
+
+.wrap {
+  max-width:900px;
+  margin:0 auto;
+  padding:26px 16px 48px;
+}
+
+header {
+  display:flex;
+  align-items:center;
+  gap:13px;
+  margin-bottom:22px;
+}
+
+.logo {
+  width:46px;
+  height:46px;
+  border-radius:14px;
+  background:#e8efff;
+  color:var(--blue);
+  display:grid;
+  place-items:center;
+  font-size:23px;
+}
+
+h1 {
+  margin:0;
+  font-size:24px;
+  letter-spacing:-.4px;
+}
+
+.sub {
+  color:var(--muted);
+  font-size:14px;
+  margin-top:5px;
+}
+
+.card {
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:20px;
+  margin-bottom:16px;
+  box-shadow:var(--shadow);
+}
+
+h2 {
+  font-size:17px;
+  margin:0 0 15px;
+}
+
+.setup {
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:12px;
+  align-items:end;
+}
+
+label {
+  display:block;
+  font-size:12px;
+  font-weight:700;
+  color:#526174;
+  margin-bottom:7px;
+}
+
+input, select {
+  width:100%;
+  min-width:0;
+  border:1px solid #cbd5e1;
+  border-radius:10px;
+  padding:11px 12px;
+  font-size:15px;
+  background:#fff;
+  color:var(--ink);
+}
+
+input:focus, select:focus {
+  outline:3px solid #dbeafe;
+  border-color:#7aa5f8;
+}
+
+button {
+  border:0;
+  border-radius:10px;
+  padding:12px 17px;
+  font-size:14px;
+  font-weight:700;
+  cursor:pointer;
+  transition:.15s;
+}
+
+button:active {
+  transform:translateY(1px);
+}
+
+button:disabled {
+  opacity:.45;
+  cursor:not-allowed;
+}
+
+.primary {
+  background:var(--blue);
+  color:#fff;
+}
+
+.primary:hover { background:var(--blue-dark); }
+
+.secondary {
+  background:#edf2ff;
+  color:#214bb5;
+}
+
+.outline {
+  background:#fff;
+  border:1px solid var(--line);
+  color:#334155;
+}
+
+.green {
+  background:#16834b;
+  color:white;
+}
+
+.danger {
+  background:#fff1f2;
+  color:#be123c;
+  padding:8px 11px;
+}
+
+.hint {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.5;
+  margin:10px 0 0;
+}
+
+.section-head {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:14px;
+}
+
+.section-head h2 { margin:0; }
+
+.count-pill {
+  background:#eaf7ef;
+  color:var(--green);
+  border-radius:99px;
+  padding:6px 10px;
+  font-size:12px;
+  font-weight:700;
+  white-space:nowrap;
+}
+
+.rooms {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.room {
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:15px;
+  background:#fff;
+}
+
+.room-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:13px;
+  gap:8px;
+}
+
+.room-number {
+  font-size:14px;
+  font-weight:700;
+}
+
+.status {
+  font-size:11px;
+  font-weight:700;
+  padding:5px 8px;
+  border-radius:99px;
+  background:var(--gray-bg);
+  color:#64748b;
+}
+
+.status.occupied {
+  background:var(--green-bg);
+  color:var(--green);
+}
+
+.fields {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:11px;
+}
+
+.field.full { grid-column:1/-1; }
+
+.field input, .field select {
+  padding:10px;
+  font-size:14px;
+}
+
+.date-fields {
+  display:grid;
+  grid-template-columns:.8fr 1.3fr 1fr;
+  gap:6px;
+}
+
+.date-fields input,
+.date-fields select {
+  padding:10px 6px;
+  font-size:13px;
+}
+
+.room-actions {
+  display:flex;
+  justify-content:flex-end;
+  margin-top:11px;
+}
+
+.summary {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+}
+
+.stat {
+  background:#f8fafc;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:13px;
+  text-align:center;
+}
+
+.stat strong {
+  display:block;
+  font-size:25px;
+  line-height:1.2;
+}
+
+.stat span {
+  display:block;
+  font-size:12px;
+  color:var(--muted);
+  margin-top:5px;
+}
+
+.stat.green-stat strong { color:var(--green); }
+
+.preview {
+  background:#f8fafc;
+  border:1px dashed #cbd5e1;
+  border-radius:12px;
+  padding:16px;
+  white-space:pre-wrap;
+  font-family:Arial,Helvetica,sans-serif;
+  font-size:14px;
+  line-height:1.55;
+  min-height:110px;
+}
+
+.actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:13px;
+}
+
+.note {
+  color:var(--muted);
+  font-size:12px;
+  margin-top:10px;
+  line-height:1.5;
+}
+
+@media(max-width:650px) {
+  .wrap { padding:18px 12px 35px; }
+  .card { padding:16px; }
+  .rooms { grid-template-columns:1fr; }
+  .summary { grid-template-columns:repeat(2,1fr); }
+  h1 { font-size:21px; }
+}
+
+@media(max-width:380px) {
+  .setup { grid-template-columns:1fr; }
+  .setup button { width:100%; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+
+  <header>
+    <div class="logo">🏨</div>
+    <div>
+      <h1>Daily Room Report</h1>
+      <div class="sub">Enter today's room details and prepare your WhatsApp report.</div>
+    </div>
+  </header>
+
+  <section class="card">
+    <h2>1. Set the number of rooms</h2>
+
+    <div class="setup">
+      <div>
+        <label for="roomCount">HOW MANY ROOMS?</label>
+        <input id="roomCount" type="number" min="1" max="200" value="10" inputmode="numeric">
+      </div>
+
+      <button class="primary" id="generateBtn">OK – Generate</button>
+    </div>
+
+    <p class="hint">
+      Enter the total number of rooms to create. You can change room names later, and add or remove individual entries.
+    </p>
+  </section>
+
+  <section class="card">
+    <div class="section-head">
+      <h2>2. Enter room details</h2>
+      <span class="count-pill" id="roomPill">10 rooms</span>
+    </div>
+
+    <div class="rooms" id="rooms"></div>
+
+    <div class="actions">
+      <button class="secondary" id="addRoomBtn">＋ Add another room</button>
+    </div>
+
+    <p class="note">
+      Leave the occupant name blank if the room is vacant. Vacant rooms are calculated automatically.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>3. Room summary</h2>
+
+    <div class="summary">
+      <div class="stat">
+        <strong id="totalStat">10</strong>
+        <span>Total rooms</span>
+      </div>
+
+      <div class="stat green-stat">
+        <strong id="occupiedStat">0</strong>
+        <span>Occupied</span>
+      </div>
+
+      <div class="stat">
+        <strong id="vacantStat">10</strong>
+        <span>Vacant</span>
+      </div>
+
+      <div class="stat">
+        <strong id="checkoutStat">0</strong>
+        <span>Checkouts today</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>4. WhatsApp report preview</h2>
+
+    <div class="preview" id="reportPreview">
+      Your report will appear here when you click “Create Report”.
+    </div>
+
+    <div class="actions">
+      <button class="primary" id="createReportBtn">Create Report</button>
+      <button class="outline" id="copyBtn" disabled>Copy report</button>
+      <button class="green" id="whatsappBtn" disabled>Open WhatsApp</button>
+    </div>
+
+    <p class="note">
+      Open WhatsApp will prepare the message in a WhatsApp chat. You choose the recipient or group and press Send yourself.
+    </p>
+  </section>
+
+</div>
+
+<script>
+(() => {
+
+  const roomsEl = document.getElementById('rooms');
+  const countInput = document.getElementById('roomCount');
+  const preview = document.getElementById('reportPreview');
+
+  let nextId = 1;
+  let latestReport = '';
+
+  const monthNames = [
+    'January', 'February', 'March', 'April',
+    'May', 'June', 'July', 'August',
+    'September', 'October', 'November', 'December'
+  ];
+
+  function localISODate() {
+    const d = new Date();
+    const offset = d.getTimezoneOffset();
+    return new Date(d.getTime() - offset * 60000)
+      .toISOString().slice(0,10);
+  }
+
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, c => ({
+      '&':'&amp;',
+      '<':'&lt;',
+      '>':'&gt;',
+      '"':'&quot;',
+      "'":'&#39;'
+    }[c]));
+  }
+
+  function roomCards() {
+    return [...roomsEl.querySelectorAll('.room')];
+  }
+
+  function invalidateReport() {
+    latestReport = '';
+
+    document.getElementById('copyBtn').disabled = true;
+    document.getElementById('whatsappBtn').disabled = true;
+
+    preview.textContent =
+      'Room details changed. Click “Create Report” to update the report.';
+  }
+
+  function makeRoom(name = '') {
+
+    const id = nextId++;
+    const card = document.createElement('div');
+
+    card.className = 'room';
+    card.dataset.id = id;
+
+    const defaultName = name || `Room ${roomCards().length + 1}`;
+
+    const currentDate = new Date();
+    const currentMonth = currentDate.getMonth() + 1;
+    const currentYear = currentDate.getFullYear();
+
+    const monthOptions = monthNames.map((month, index) => {
+      const value = index + 1;
+      return `<option value="${value}" ${value === currentMonth ? 'selected' : ''}>${month}</option>`;
+    }).join('');
+
+    card.innerHTML = `
+      <div class="room-top">
+        <span class="room-number">Room entry</span>
+        <span class="status">Vacant</span>
+      </div>
+
+      <div class="fields">
+
+        <div class="field full">
+          <label>ROOM NAME / NUMBER</label>
+          <input
+            class="room-name"
+            type="text"
+            value="${escapeHtml(defaultName)}"
+            placeholder="e.g. 101 or Deluxe A">
+        </div>
+
+        <div class="field full">
+          <label>OCCUPANT NAME (LEAVE BLANK IF VACANT)</label>
+          <input
+            class="occupant"
+            type="text"
+            placeholder="Enter guest name">
+        </div>
+
+        <div class="field full">
+          <label>VACATING DATE</label>
+
+          <div class="date-fields">
+            <input
+              class="checkout-day"
+              type="number"
+              min="1"
+              max="31"
+              placeholder="Day"
+              inputmode="numeric">
+
+            <select class="checkout-month">
+              ${monthOptions}
+            </select>
+
+            <input
+              class="checkout-year"
+              type="number"
+              min="2000"
+              max="2100"
+              value="${currentYear}"
+              placeholder="Year"
+              inputmode="numeric">
+          </div>
+        </div>
+
+        <div class="field full">
+          <label>VACATING TIME</label>
+          <input class="checkout-time" type="time">
+        </div>
+
+      </div>
+
+      <div class="room-actions">
+        <button class="danger remove-btn" type="button">Remove room</button>
+      </div>
+    `;
+
+    roomsEl.appendChild(card);
+
+    card.querySelectorAll('input, select').forEach(input => {
+      input.addEventListener('input', () => {
+        updateSummary();
+        invalidateReport();
+      });
+
+      input.addEventListener('change', () => {
+        updateSummary();
+        invalidateReport();
+      });
+    });
+
+    card.querySelector('.remove-btn').addEventListener('click', () => {
+      card.remove();
+      updateRoomLabels();
+      updateSummary();
+      invalidateReport();
+    });
+
+    updateRoomLabels();
+    updateSummary();
+  }
+
+  function updateRoomLabels() {
+    roomCards().forEach((card, i) => {
+      card.querySelector('.room-number').textContent = `Entry ${i + 1}`;
+    });
+
+    document.getElementById('roomPill').textContent =
+      `${roomCards().length} rooms`;
+
+    countInput.value = roomCards().length;
+  }
+
+  function getCheckoutDate(card) {
+
+    const day = Number(card.querySelector('.checkout-day').value);
+    const month = Number(card.querySelector('.checkout-month').value);
+    const year = Number(card.querySelector('.checkout-year').value);
+
+    if (!day || !month || !year) return '';
+
+    if (day < 1 || day > 31 || year < 2000 || year > 2100) {
+      return '';
+    }
+
+    const date = new Date(year, month - 1, day);
+
+    if (
+      date.getFullYear() !== year ||
+      date.getMonth() !== month - 1 ||
+      date.getDate() !== day
+    ) {
+      return '';
+    }
+
+    return [
+      year,
+      String(month).padStart(2, '0'),
+      String(day).padStart(2, '0')
+    ].join('-');
+  }
+
+  function getData() {
+    return roomCards().map(card => ({
+      name: card.querySelector('.room-name').value.trim() || 'Room',
+      occupant: card.querySelector('.occupant').value.trim(),
+      date: getCheckoutDate(card),
+      time: card.querySelector('.checkout-time').value
+    }));
+  }
+
+  function updateSummary() {
+
+    const data = getData();
+
+    const occupied = data.filter(r => r.occupant);
+    const vacant = data.filter(r => !r.occupant);
+
+    const today = localISODate();
+
+    const checkouts = occupied.filter(r => r.date === today).length;
+
+    document.getElementById('totalStat').textContent = data.length;
+    document.getElementById('occupiedStat').textContent = occupied.length;
+    document.getElementById('vacantStat').textContent = vacant.length;
+    document.getElementById('checkoutStat').textContent = checkouts;
+
+    roomCards().forEach(card => {
+
+      const hasOccupant =
+        !!card.querySelector('.occupant').value.trim();
+
+      const status = card.querySelector('.status');
+
+      status.textContent = hasOccupant ? 'Occupied' : 'Vacant';
+      status.classList.toggle('occupied', hasOccupant);
+
+    });
+  }
+
+  function formatDate(date) {
+
+    if (!date) return 'Date not entered';
+
+    const d = new Date(date + 'T00:00:00');
+
+    return d.toLocaleDateString('en-GB', {
+      day:'2-digit',
+      month:'short',
+      year:'numeric'
+    });
+  }
+
+  function formatTime(time) {
+
+    if (!time) return 'Time not entered';
+
+    const [h, m] = time.split(':').map(Number);
+
+    const d = new Date();
+    d.setHours(h, m, 0, 0);
+
+    return d.toLocaleTimeString('en-US', {
+      hour:'2-digit',
+      minute:'2-digit'
+    });
+  }
+
+  function buildReport() {
+
+    const data = getData();
+
+    const occupied = data.filter(r => r.occupant);
+    const vacant = data.filter(r => !r.occupant);
+
+    const now = new Date();
+
+    const reportDate = now.toLocaleDateString('en-GB', {
+      day:'2-digit',
+      month:'short',
+      year:'numeric'
+    });
+
+    const divider = '━━━━━━━━━━━━━━━━━━';
+
+    let lines = [
+
+      '🏨 *ROOM REPORT* 🏨',
+      `📅 ${reportDate}`,
+      '',
+      divider,
+      '',
+      '📊 *ROOM SUMMARY*',
+      '',
+      `🟢 Occupied: *${occupied.length}*`,
+      `🟡 Vacant: *${vacant.length}*`,
+      '',
+      divider,
+      '',
+      '🛏️ *OCCUPIED ROOMS*',
+      ''
+
+    ];
+
+    if (occupied.length) {
+
+      occupied.forEach(r => {
+
+        lines.push(`🔹 *${r.name}* – ${r.occupant}`);
+
+        lines.push(
+          `   📆 ${formatDate(r.date)}  |  🕒 ${formatTime(r.time)}`
+        );
+
+        lines.push('');
+
+      });
+
+    } else {
+
+      lines.push('No occupied rooms.', '');
+
+    }
+
+    // VACANT ROOMS: one room per line
+    lines.push(
+      divider,
+      '',
+      '🟡 *VACANT ROOMS*',
+      ''
+    );
+
+    if (vacant.length) {
+
+      vacant.forEach(r => {
+        lines.push(`🏠 ${r.name}`);
+      });
+
+    } else {
+
+      lines.push('🎉 No vacant rooms.');
+
+    }
+
+    lines.push('', divider);
+
+    return lines.join('\n');
+  }
+
+  document.getElementById('generateBtn').addEventListener('click', () => {
+
+    const count = Number.parseInt(countInput.value, 10);
+
+    if (!Number.isInteger(count) || count < 1 || count > 200) {
+      alert('Please enter a number of rooms between 1 and 200.');
+      return;
+    }
+
+    roomsEl.innerHTML = '';
+    nextId = 1;
+
+    for (let i = 1; i <= count; i++) {
+      makeRoom(`Room ${i}`);
+    }
+
+    invalidateReport();
+    updateSummary();
+
+  });
+
+  document.getElementById('addRoomBtn').addEventListener('click', () => {
+
+    makeRoom(`Room ${roomCards().length + 1}`);
+
+    updateSummary();
+    invalidateReport();
+
+  });
+
+  document.getElementById('createReportBtn').addEventListener('click', () => {
+
+    updateSummary();
+
+    latestReport = buildReport();
+
+    preview.textContent = latestReport;
+
+    document.getElementById('copyBtn').disabled = false;
+    document.getElementById('whatsappBtn').disabled = false;
+
+  });
+
+  document.getElementById('copyBtn').addEventListener('click', async () => {
+
+    if (!latestReport) return;
+
+    try {
+
+      await navigator.clipboard.writeText(latestReport);
+
+      document.getElementById('copyBtn').textContent = 'Copied!';
+
+      setTimeout(() => {
+        document.getElementById('copyBtn').textContent = 'Copy report';
+      }, 1600);
+
+    } catch {
+
+      const area = document.createElement('textarea');
+
+      area.value = latestReport;
+
+      document.body.appendChild(area);
+      area.select();
+
+      document.execCommand('copy');
+      area.remove();
+
+      alert('Report copied.');
+
+    }
+
+  });
+
+  document.getElementById('whatsappBtn').addEventListener('click', () => {
+
+    if (!latestReport) return;
+
+    window.open(
+      'https://wa.me/?text=' + encodeURIComponent(latestReport),
+      '_blank'
+    );
+
+  });
+
+  // Start with ten editable room entries.
+  for (let i = 1; i <= 10; i++) {
+    makeRoom(`Room ${i}`);
+  }
+
+})();
+</script>
+
+</body>
+</html>
