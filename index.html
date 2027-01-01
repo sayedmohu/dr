@@ -589,7 +589,6 @@ button:disabled {
 
     });
 
-    // Move automatically from hour to minute.
     const hourInput = card.querySelector('.checkout-hour');
     const minuteInput = card.querySelector('.checkout-minute');
 
@@ -663,7 +662,6 @@ button:disabled {
     const minute = card.querySelector('.checkout-minute').value.trim();
     const ampm = card.querySelector('.checkout-ampm').value;
 
-    // Both hour and minute must be entered.
     if (!hour && !minute) return '';
 
     const h = Number(hour);
@@ -780,8 +778,13 @@ button:disabled {
 
       occupied.forEach(r => {
 
-        lines.push(`🔹 *${r.name}* – ${r.occupant}`);
+        // Room name on first line
+        lines.push(`🔹 *${r.name}*`);
 
+        // Occupant name on second line
+        lines.push(`   👤 ${r.occupant}`);
+
+        // Vacating date and time on third line
         lines.push(
           `   📆 ${formatDate(r.date)}  |  🕒 ${formatTime(r.time)}`
         );
@@ -796,6 +799,7 @@ button:disabled {
 
     }
 
+    // Vacant rooms listed vertically
     lines.push(
       divider,
       '',
