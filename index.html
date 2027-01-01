@@ -438,6 +438,7 @@ button:disabled {
   function localISODate() {
     const d = new Date();
     const offset = d.getTimezoneOffset();
+
     return new Date(d.getTime() - offset * 60000)
       .toISOString().slice(0,10);
   }
@@ -482,6 +483,7 @@ button:disabled {
 
     const monthOptions = monthNames.map((month, index) => {
       const value = index + 1;
+
       return `<option value="${value}" ${value === currentMonth ? 'selected' : ''}>${month}</option>`;
     }).join('');
 
@@ -539,7 +541,29 @@ button:disabled {
 
         <div class="field full">
           <label>VACATING TIME</label>
-          <input class="checkout-time" type="time">
+
+          <div class="date-fields">
+            <input
+              class="checkout-hour"
+              type="text"
+              inputmode="numeric"
+              maxlength="2"
+              placeholder="Hour"
+              aria-label="Vacating hour">
+
+            <input
+              class="checkout-minute"
+              type="text"
+              inputmode="numeric"
+              maxlength="2"
+              placeholder="Minute"
+              aria-label="Vacating minute">
+
+            <select class="checkout-ampm" aria-label="AM or PM">
+              <option value="AM">AM</option>
+              <option value="PM" selected>PM</option>
+            </select>
+          </div>
         </div>
 
       </div>
@@ -552,6 +576,7 @@ button:disabled {
     roomsEl.appendChild(card);
 
     card.querySelectorAll('input, select').forEach(input => {
+
       input.addEventListener('input', () => {
         updateSummary();
         invalidateReport();
@@ -561,6 +586,23 @@ button:disabled {
         updateSummary();
         invalidateReport();
       });
+
+    });
+
+    // Move automatically from hour to minute.
+    const hourInput = card.querySelector('.checkout-hour');
+    const minuteInput = card.querySelector('.checkout-minute');
+
+    hourInput.addEventListener('input', () => {
+      hourInput.value = hourInput.value.replace(/\D/g, '').slice(0, 2);
+
+      if (hourInput.value.length === 2) {
+        minuteInput.focus();
+      }
+    });
+
+    minuteInput.addEventListener('input', () => {
+      minuteInput.value = minuteInput.value.replace(/\D/g, '').slice(0, 2);
     });
 
     card.querySelector('.remove-btn').addEventListener('click', () => {
@@ -575,6 +617,7 @@ button:disabled {
   }
 
   function updateRoomLabels() {
+
     roomCards().forEach((card, i) => {
       card.querySelector('.room-number').textContent = `Entry ${i + 1}`;
     });
@@ -614,13 +657,41 @@ button:disabled {
     ].join('-');
   }
 
+  function getCheckoutTime(card) {
+
+    const hour = card.querySelector('.checkout-hour').value.trim();
+    const minute = card.querySelector('.checkout-minute').value.trim();
+    const ampm = card.querySelector('.checkout-ampm').value;
+
+    // Both hour and minute must be entered.
+    if (!hour && !minute) return '';
+
+    const h = Number(hour);
+    const m = Number(minute);
+
+    if (
+      !hour ||
+      !minute ||
+      !Number.isInteger(h) ||
+      !Number.isInteger(m) ||
+      h < 1 || h > 12 ||
+      m < 0 || m > 59
+    ) {
+      return '';
+    }
+
+    return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')} ${ampm}`;
+  }
+
   function getData() {
+
     return roomCards().map(card => ({
       name: card.querySelector('.room-name').value.trim() || 'Room',
       occupant: card.querySelector('.occupant').value.trim(),
       date: getCheckoutDate(card),
-      time: card.querySelector('.checkout-time').value
+      time: getCheckoutTime(card)
     }));
+
   }
 
   function updateSummary() {
@@ -666,18 +737,7 @@ button:disabled {
   }
 
   function formatTime(time) {
-
-    if (!time) return 'Time not entered';
-
-    const [h, m] = time.split(':').map(Number);
-
-    const d = new Date();
-    d.setHours(h, m, 0, 0);
-
-    return d.toLocaleTimeString('en-US', {
-      hour:'2-digit',
-      minute:'2-digit'
-    });
+    return time || 'Time not entered';
   }
 
   function buildReport() {
@@ -736,7 +796,6 @@ button:disabled {
 
     }
 
-    // VACANT ROOMS: one room per line
     lines.push(
       divider,
       '',
