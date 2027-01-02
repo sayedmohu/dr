@@ -405,7 +405,11 @@ button:disabled {
 .report-table th:nth-child(2){width:41%}
 .report-table th:nth-child(3){width:32%}
 .report-time{color:#65777b;font-size:14px}
-.report-table .payment-report-row td{padding:8px 0}
+.report-table .payment-report-row td{padding:0 7px 7px;border:2px solid #e9a82f;border-top:0}
+.report-table .pending-row td{border-top:2px solid #e9a82f;border-bottom:0}
+.report-table .pending-row td:first-child{border-left:2px solid #e9a82f}
+.report-table .pending-row td:last-child{border-right:2px solid #e9a82f}
+.report-table .gap-row td{height:10px;padding:0}
 .payment-reminder{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:7px;background:#fff1d2;color:#68440b;font-size:14px;line-height:1.45}
 .payment-reminder .payment-amount{white-space:nowrap;font-weight:800;font-size:16px}
 .vacant-chips{display:flex;flex-wrap:wrap;gap:10px}
@@ -463,7 +467,7 @@ button:disabled {
       <h1>Room Report</h1>
       <div class="subtitle">Daily room details and payment reminders</div>
     </div>
-    <div class="page-version">Version 1.4</div>
+    <div class="page-version">Version 1.5</div>
   </header>
 
   <section class="card">
@@ -832,9 +836,8 @@ button:disabled {
             <input class="due-hour" type="text" inputmode="numeric" maxlength="2" placeholder="Hour" aria-label="Collection hour">
             <input class="due-minute" type="text" inputmode="numeric" maxlength="2" placeholder="Minute" aria-label="Collection minute">
             <select class="due-ampm" aria-label="Collection AM or PM">
-              <option value="" selected>AM/PM</option>
               <option value="AM">AM</option>
-              <option value="PM">PM</option>
+              <option value="PM" selected>PM</option>
             </select>
           </div>
 
@@ -1128,6 +1131,13 @@ button:disabled {
     return valid ? date : null;
   }
 
+  function addGap(rows) {
+    const gap = document.createElement('tr');
+    gap.className = 'gap-row';
+    gap.innerHTML = '<td colspan="3"></td>';
+    rows.appendChild(gap);
+  }
+
   function buildImageReport() {
 
     const data = getData();
@@ -1159,6 +1169,11 @@ button:disabled {
           <span class="report-time">${escapeHtml(room.time)}</span></td>
       `;
 
+      if (room.payment.enabled) {
+        row.className = 'pending-row';
+        if (!rows.lastElementChild?.classList.contains('gap-row')) addGap(rows);
+      }
+
       rows.appendChild(row);
 
       if (room.payment.enabled) {
@@ -1189,6 +1204,7 @@ button:disabled {
 
         paymentRow.appendChild(cell);
         rows.appendChild(paymentRow);
+        addGap(rows);
       }
 
     });
