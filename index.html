@@ -298,43 +298,6 @@ button:disabled {
   margin-bottom:0;
 }
 
-.deadline-options {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:7px;
-}
-
-.deadline-option {
-  display:flex;
-  align-items:center;
-  gap:7px;
-  padding:9px;
-  border:1px solid #e6e0d3;
-  border-radius:8px;
-  background:#fff;
-  cursor:pointer;
-  font-size:12px;
-  font-weight:600;
-}
-
-.deadline-option input {
-  width:15px;
-  height:15px;
-  margin:0;
-  accent-color:var(--teal);
-}
-
-.custom-deadline {
-  display:none;
-  grid-template-columns:1fr 1fr;
-  gap:8px;
-  margin-top:10px;
-}
-
-.custom-deadline.visible {
-  display:grid;
-}
-
 .section-head {
   display:flex;
   justify-content:space-between;
@@ -444,7 +407,6 @@ button:disabled {
 .report-time{color:#65777b;font-size:14px}
 .report-table .payment-report-row td{padding:8px 0}
 .payment-reminder{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:7px;background:#fff1d2;color:#68440b;font-size:14px;line-height:1.45}
-.payment-reminder.urgent{background:#ef4444;color:#fff}
 .payment-reminder .payment-amount{white-space:nowrap;font-weight:800;font-size:16px}
 .vacant-chips{display:flex;flex-wrap:wrap;gap:10px}
 .vacant-chip{padding:10px 15px;border-radius:9px;background:#edf5f3;color:#39736e;font-size:15px}
@@ -481,10 +443,6 @@ button:disabled {
 }
 
 @media(max-width:390px) {
-  .deadline-options {
-    grid-template-columns:1fr;
-  }
-
   .summary {
     gap:6px;
   }
@@ -505,7 +463,7 @@ button:disabled {
       <h1>Room Report</h1>
       <div class="subtitle">Daily room details and payment reminders</div>
     </div>
-    <div class="page-version">Version 1.3</div>
+    <div class="page-version">Version 1.4</div>
   </header>
 
   <section class="card">
@@ -513,8 +471,25 @@ button:disabled {
 
     <div class="room-date-time">
       <div>
-        <label for="reportDate">SELECT DATE</label>
-        <input type="date" id="reportDate">
+        <label for="reportDay">SELECT DATE</label>
+        <div class="date-fields">
+          <input id="reportDay" type="number" min="1" max="31" placeholder="Day" inputmode="numeric" aria-label="Report day">
+          <select id="reportMonth" aria-label="Report month">
+            <option value="1">January</option>
+            <option value="2">February</option>
+            <option value="3">March</option>
+            <option value="4">April</option>
+            <option value="5">May</option>
+            <option value="6">June</option>
+            <option value="7">July</option>
+            <option value="8">August</option>
+            <option value="9">September</option>
+            <option value="10">October</option>
+            <option value="11">November</option>
+            <option value="12">December</option>
+          </select>
+          <input id="reportYear" type="number" min="2000" max="2100" placeholder="Year" inputmode="numeric" aria-label="Report year">
+        </div>
       </div>
     </div>
   </section>
@@ -655,7 +630,9 @@ button:disabled {
 
   const roomsEl = document.getElementById('rooms');
   const countInput = document.getElementById('roomCount');
-  const reportDateInput = document.getElementById('reportDate');
+  const reportDay = document.getElementById('reportDay');
+  const reportMonth = document.getElementById('reportMonth');
+  const reportYear = document.getElementById('reportYear');
 
   const imagePreview = document.getElementById('imagePreview');
   const generatedImage = document.getElementById('generatedImage');
@@ -670,14 +647,6 @@ button:disabled {
     'May','June','July','August',
     'September','October','November','December'
   ];
-
-  function localISODate(date = new Date()) {
-    const year = date.getFullYear();
-    const month = String(date.getMonth() + 1).padStart(2,'0');
-    const day = String(date.getDate()).padStart(2,'0');
-
-    return `${year}-${month}-${day}`;
-  }
 
   function escapeHtml(value) {
     return String(value).replace(/[&<>"']/g, character => ({
@@ -851,38 +820,22 @@ button:disabled {
         <div class="field">
           <label>COLLECT BY</label>
 
-          <div class="deadline-options">
-
-            <label class="deadline-option">
-              <input type="radio" name="deadline-${id}" value="urgent">
-              Today – Urgent
-            </label>
-
-            <label class="deadline-option">
-              <input type="radio" name="deadline-${id}" value="today">
-              Today – Anytime
-            </label>
-
-            <label class="deadline-option">
-              <input type="radio" name="deadline-${id}" value="tomorrow">
-              Tomorrow – Set time
-            </label>
-
-            <label class="deadline-option">
-              <input type="radio" name="deadline-${id}" value="custom">
-              Custom date & time
-            </label>
-
+          <div class="date-fields">
+            <input class="due-day" type="number" min="1" max="31" placeholder="Day" inputmode="numeric" aria-label="Collection day">
+            <select class="due-month" aria-label="Collection month">
+              ${monthOptions}
+            </select>
+            <input class="due-year" type="number" min="2000" max="2100" value="${currentYear}" placeholder="Year" inputmode="numeric" aria-label="Collection year">
           </div>
 
-          <div class="custom-deadline">
-            <input class="custom-date" type="date" aria-label="Collection date">
-            <input class="custom-time" type="time" aria-label="Collection time">
-          </div>
-
-          <div class="tomorrow-time" style="display:none;margin-top:10px;">
-            <label>COLLECTION TIME TOMORROW</label>
-            <input class="tomorrow-time-input" type="time">
+          <div class="time-fields" style="margin-top:8px;">
+            <input class="due-hour" type="text" inputmode="numeric" maxlength="2" placeholder="Hour" aria-label="Collection hour">
+            <input class="due-minute" type="text" inputmode="numeric" maxlength="2" placeholder="Minute" aria-label="Collection minute">
+            <select class="due-ampm" aria-label="Collection AM or PM">
+              <option value="" selected>AM/PM</option>
+              <option value="AM">AM</option>
+              <option value="PM">PM</option>
+            </select>
           </div>
 
         </div>
@@ -922,41 +875,18 @@ button:disabled {
       invalidateImage();
     });
 
-    card.querySelectorAll('input[name="deadline-' + id + '"]').forEach(radio => {
-      radio.addEventListener('change', () => {
+    ['checkout','due'].forEach(prefix => {
+      const hour = card.querySelector(`.${prefix}-hour`);
+      const minute = card.querySelector(`.${prefix}-minute`);
 
-        const custom = card.querySelector('.custom-deadline');
-        const tomorrow = card.querySelector('.tomorrow-time');
-
-        custom.classList.toggle('visible',radio.value === 'custom');
-        tomorrow.style.display = radio.value === 'tomorrow' ? 'block' : 'none';
-
-        if (radio.value === 'tomorrow') {
-          const tomorrowDate = new Date();
-          tomorrowDate.setDate(tomorrowDate.getDate() + 1);
-
-          card.querySelector('.custom-date').value =
-            localISODate(tomorrowDate);
-        }
-
-        card.dataset.dirty = 'true';
-        invalidateImage();
+      hour.addEventListener('input',() => {
+        hour.value = hour.value.replace(/\D/g,'').slice(0,2);
+        if (hour.value.length === 2) minute.focus();
       });
-    });
 
-    const hourInput = card.querySelector('.checkout-hour');
-    const minuteInput = card.querySelector('.checkout-minute');
-
-    hourInput.addEventListener('input',() => {
-      hourInput.value = hourInput.value.replace(/\D/g,'').slice(0,2);
-
-      if (hourInput.value.length === 2) {
-        minuteInput.focus();
-      }
-    });
-
-    minuteInput.addEventListener('input',() => {
-      minuteInput.value = minuteInput.value.replace(/\D/g,'').slice(0,2);
+      minute.addEventListener('input',() => {
+        minute.value = minute.value.replace(/\D/g,'').slice(0,2);
+      });
     });
 
     card.querySelector('.remove-btn').addEventListener('click',() => {
@@ -970,11 +900,11 @@ button:disabled {
     updateSummary();
   }
 
-  function getCheckoutDate(card) {
+  function getDate(card,prefix) {
 
-    const dayText = card.querySelector('.checkout-day').value.trim();
-    const monthText = card.querySelector('.checkout-month').value;
-    const yearText = card.querySelector('.checkout-year').value.trim();
+    const dayText = card.querySelector(`.${prefix}-day`).value.trim();
+    const monthText = card.querySelector(`.${prefix}-month`).value;
+    const yearText = card.querySelector(`.${prefix}-year`).value.trim();
 
     if (!dayText || !monthText || !yearText) return '';
 
@@ -1006,13 +936,13 @@ button:disabled {
     return `${year}-${String(month).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
   }
 
-  function getCheckoutTime(card) {
+  function getTime(card,prefix) {
 
-    const hourText = card.querySelector('.checkout-hour').value.trim();
-    const minuteText = card.querySelector('.checkout-minute').value.trim();
-    const ampm = card.querySelector('.checkout-ampm').value;
+    const hourText = card.querySelector(`.${prefix}-hour`).value.trim();
+    const minuteText = card.querySelector(`.${prefix}-minute`).value.trim();
+    const ampm = card.querySelector(`.${prefix}-ampm`).value;
 
-    if (!hourText && !minuteText) return '';
+    if (!ampm || (!hourText && !minuteText)) return '';
 
     const hour = Number(hourText);
     const minute = Number(minuteText);
@@ -1036,63 +966,17 @@ button:disabled {
     const enabled = card.querySelector('.payment-enabled').checked;
 
     if (!enabled) {
-      return {
-        enabled:false,
-        amount:'',
-        deadline:'',
-        urgent:false
-      };
+      return { enabled:false, amount:'', deadline:'' };
     }
 
     const amount = card.querySelector('.payment-amount').value.trim();
-
-    const selected = card.querySelector(
-      'input[name="deadline-' + card.dataset.id + '"]:checked'
-    );
-
-    if (!selected) {
-      return {
-        enabled:true,
-        amount,
-        deadline:'',
-        urgent:false
-      };
-    }
-
-    let deadline = '';
-    let urgent = false;
-
-    if (selected.value === 'urgent') {
-      deadline = 'Today – Urgent';
-      urgent = true;
-    }
-
-    if (selected.value === 'today') {
-      deadline = 'Today – Anytime';
-    }
-
-    if (selected.value === 'tomorrow') {
-      const time = card.querySelector('.tomorrow-time-input').value;
-
-      if (time) {
-        deadline = `Tomorrow – ${formatTime24(time)}`;
-      }
-    }
-
-    if (selected.value === 'custom') {
-      const date = card.querySelector('.custom-date').value;
-      const time = card.querySelector('.custom-time').value;
-
-      if (date && time) {
-        deadline = `${formatDate(date)} – ${formatTime24(time)}`;
-      }
-    }
+    const date = getDate(card,'due');
+    const time = getTime(card,'due');
 
     return {
       enabled:true,
       amount,
-      deadline,
-      urgent
+      deadline: date && time ? `${formatDate(date)} – ${time}` : ''
     };
   }
 
@@ -1102,8 +986,8 @@ button:disabled {
       card,
       name:card.querySelector('.room-name').value.trim(),
       occupant:card.querySelector('.occupant').value.trim(),
-      date:getCheckoutDate(card),
-      time:getCheckoutTime(card),
+      date:getDate(card,'checkout'),
+      time:getTime(card,'checkout'),
       payment:getPaymentData(card),
       dirty:card.dataset.dirty === 'true'
     }));
@@ -1147,20 +1031,6 @@ button:disabled {
     });
   }
 
-  function formatTime24(time) {
-
-    if (!time) return '';
-
-    const [hourText,minute] = time.split(':');
-    let hour = Number(hourText);
-
-    const ampm = hour >= 12 ? 'PM' : 'AM';
-
-    hour = hour % 12 || 12;
-
-    return `${hour}:${minute} ${ampm}`;
-  }
-
   function validateRooms() {
 
     const data = getData();
@@ -1196,7 +1066,7 @@ button:disabled {
         }
 
         if (!room.payment.deadline) {
-          missing.push('Payment collection deadline');
+          missing.push('Valid collection date and time');
         }
 
       }
@@ -1225,7 +1095,7 @@ button:disabled {
         ) {
           target = room.card.querySelector('.payment-amount');
         } else if (room.payment.enabled && !room.payment.deadline) {
-          target = room.card.querySelector('.payment-fields');
+          target = room.card.querySelector('.due-day');
         }
 
         room.card.scrollIntoView({
@@ -1246,13 +1116,16 @@ button:disabled {
 
   function getReportDate() {
 
-    const value = reportDateInput.value;
+    const day = Number(reportDay.value);
+    const month = Number(reportMonth.value);
+    const year = Number(reportYear.value);
+    const date = new Date(year,month - 1,day);
 
-    if (!value) return new Date();
+    const valid =
+      day >= 1 && year >= 2000 && year <= 2100 &&
+      date.getDate() === day && date.getMonth() === month - 1;
 
-    const [year,month,day] = value.split('-').map(Number);
-
-    return new Date(year,month - 1,day);
+    return valid ? date : null;
   }
 
   function buildImageReport() {
@@ -1300,7 +1173,7 @@ button:disabled {
         const reminder = document.createElement('div');
 
         reminder.className =
-          'payment-reminder' + (room.payment.urgent ? ' urgent' : '');
+          'payment-reminder';
 
         reminder.innerHTML = `
           <div>
@@ -1356,6 +1229,12 @@ button:disabled {
   async function createImage() {
 
     updateSummary();
+
+    if (!getReportDate()) {
+      alert('Please enter a valid report date.');
+      reportDay.focus();
+      return;
+    }
 
     if (!validateRooms()) return;
 
@@ -1515,11 +1394,16 @@ button:disabled {
 
   document.getElementById('downloadImageBtn').addEventListener('click',downloadImage);
 
-  reportDateInput.addEventListener('change',invalidateImage);
-  reportDateInput.addEventListener('input',invalidateImage);
+  [reportDay,reportMonth,reportYear].forEach(input => {
+    input.addEventListener('change',invalidateImage);
+    input.addEventListener('input',invalidateImage);
+  });
 
   // Start with nine rooms.
-  reportDateInput.value = localISODate();
+  const today = new Date();
+  reportDay.value = today.getDate();
+  reportMonth.value = today.getMonth() + 1;
+  reportYear.value = today.getFullYear();
 
   for (let i = 1; i <= 9; i++) {
     makeRoom(`Room ${i}`);
