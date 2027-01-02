@@ -5,7 +5,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Room Report</title>
-
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
 <style>
@@ -13,14 +12,9 @@
   --ink:#263442;
   --muted:#718096;
   --line:#e5eaf0;
-  --white:#ffffff;
   --teal:#287f78;
   --teal-dark:#206b65;
   --green:#27845b;
-  --green-bg:#edf7f1;
-  --soft:#f6f9fa;
-  --amber:#F59E0B;
-  --red:#EF4444;
 }
 
 * { box-sizing:border-box; }
@@ -38,14 +32,11 @@ body {
   padding:24px 15px 45px;
 }
 
-header {
-  margin-bottom:20px;
-}
+header { margin-bottom:20px; }
 
 h1 {
   margin:0;
   font-size:25px;
-  letter-spacing:-.4px;
   color:#263c49;
 }
 
@@ -56,7 +47,7 @@ h1 {
 }
 
 .card {
-  background:var(--white);
+  background:#fff;
   border:1px solid var(--line);
   border-radius:15px;
   padding:19px;
@@ -101,44 +92,19 @@ button {
   font-size:13px;
   font-weight:700;
   cursor:pointer;
-  transition:.15s;
 }
-
-button:active { transform:translateY(1px); }
 
 button:disabled {
   opacity:.4;
   cursor:not-allowed;
 }
 
-.primary {
-  background:var(--teal);
-  color:white;
-}
-
+.primary { background:var(--teal); color:white; }
 .primary:hover { background:var(--teal-dark); }
-
-.secondary {
-  background:#eaf3f2;
-  color:#286e68;
-}
-
-.outline {
-  background:white;
-  color:#286e68;
-  border:1px solid #cbdedb;
-}
-
-.green {
-  background:#27845b;
-  color:white;
-}
-
-.danger {
-  background:#fff1f1;
-  color:#c24141;
-  padding:8px 11px;
-}
+.secondary { background:#eaf3f2; color:#286e68; }
+.outline { background:white; color:#286e68; border:1px solid #cbdedb; }
+.green { background:#27845b; color:white; }
+.danger { background:#fff1f1; color:#c24141; padding:8px 11px; }
 
 .setup {
   display:grid;
@@ -173,9 +139,7 @@ button:disabled {
   font-weight:700;
 }
 
-.date-report {
-  max-width:280px;
-}
+.date-report { max-width:280px; }
 
 .rooms {
   display:grid;
@@ -230,10 +194,14 @@ button:disabled {
   font-size:13px;
 }
 
-.room-actions {
-  display:flex;
-  justify-content:flex-end;
-  margin-top:12px;
+.date-fields, .time-fields {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:7px;
+}
+
+.time-fields {
+  grid-template-columns:1fr 1fr 1fr;
 }
 
 .payment-input {
@@ -263,13 +231,14 @@ button:disabled {
   gap:11px;
 }
 
-.payment-fields.show {
-  display:grid;
-}
-
-.payment-fields .field { min-width:0; }
-
+.payment-fields.show { display:grid; }
 .payment-fields .field.full { grid-column:1/-1; }
+
+.room-actions {
+  display:flex;
+  justify-content:flex-end;
+  margin-top:12px;
+}
 
 .summary {
   display:grid;
@@ -325,7 +294,6 @@ button:disabled {
   height:auto;
   margin:0 auto;
   border-radius:5px;
-  box-shadow:0 3px 12px rgba(0,0,0,.08);
 }
 
 .preview-note {
@@ -334,7 +302,7 @@ button:disabled {
   margin:0 0 10px;
 }
 
-/* Generated image report */
+/* IMAGE REPORT */
 
 #reportCapture {
   position:fixed;
@@ -401,9 +369,7 @@ button:disabled {
 
 .report-stat.occupied-stat strong { color:#27845b; }
 
-.report-stat.vacant-stat {
-  background:#f3f5f6;
-}
+.report-stat.vacant-stat { background:#f3f5f6; }
 
 .report-section-title {
   background:#eaf2f1;
@@ -476,7 +442,7 @@ button:disabled {
 }
 
 .payment-reminder.amber {
-  background:#fff0cf;
+  background:#F59E0B;
   color:#422006;
 }
 
@@ -529,8 +495,6 @@ button:disabled {
   color:#94a2a3;
 }
 
-/* Mobile adjustments */
-
 @media(max-width:650px) {
   .wrap { padding:18px 11px 35px; }
   .card { padding:15px; }
@@ -542,8 +506,6 @@ button:disabled {
   .setup button { width:100%; }
   .actions button { flex:1 1 100%; }
 }
-
-/* Print is not used for image generation */
 </style>
 </head>
 
@@ -556,47 +518,26 @@ button:disabled {
     <div class="sub">Enter room details and create your daily room report image.</div>
   </header>
 
-  <!-- REPORT DATE -->
-
   <section class="card">
     <h2>1. Report date</h2>
-
     <div class="date-report">
       <label for="reportDate">SELECT REPORT DATE</label>
       <input type="date" id="reportDate">
     </div>
-
-    <p class="hint">
-      The report date defaults to today. You can change it whenever needed.
-    </p>
+    <p class="hint">The report date defaults to today. You can change it whenever needed.</p>
   </section>
-
-  <!-- ROOM COUNT -->
 
   <section class="card">
     <h2>2. Set the number of rooms</h2>
-
     <div class="setup">
       <div>
         <label for="roomCount">HOW MANY ROOMS?</label>
-        <input
-          id="roomCount"
-          type="number"
-          min="1"
-          max="200"
-          value="9"
-          inputmode="numeric">
+        <input id="roomCount" type="number" min="1" max="200" value="9">
       </div>
-
       <button class="primary" id="generateBtn">Generate Rooms</button>
     </div>
-
-    <p class="hint">
-      You can change room names, add more rooms or remove rooms.
-    </p>
+    <p class="hint">You can change room names, add more rooms or remove rooms.</p>
   </section>
-
-  <!-- ROOM DETAILS -->
 
   <section class="card">
     <div class="section-head">
@@ -616,8 +557,6 @@ button:disabled {
     </p>
   </section>
 
-  <!-- SUMMARY -->
-
   <section class="card">
     <h2>4. Room summary</h2>
 
@@ -626,25 +565,20 @@ button:disabled {
         <strong id="totalStat">9</strong>
         <span>Total rooms</span>
       </div>
-
       <div class="stat green-stat">
         <strong id="occupiedStat">0</strong>
         <span>Occupied</span>
       </div>
-
       <div class="stat">
         <strong id="vacantStat">9</strong>
         <span>Vacant</span>
       </div>
-
       <div class="stat">
         <strong id="checkoutStat">0</strong>
         <span>Checkouts on report date</span>
       </div>
     </div>
   </section>
-
-  <!-- IMAGE ACTIONS -->
 
   <section class="card">
     <h2>5. Create and share your image</h2>
@@ -656,7 +590,7 @@ button:disabled {
     </div>
 
     <p class="note">
-      First create the image. Then you can share it through your phone's sharing menu or download it directly to your device.
+      First create the image. Then share it through your phone's sharing menu or download it directly.
       If you change any room details or the report date, create the image again.
     </p>
 
@@ -668,7 +602,7 @@ button:disabled {
 
 </div>
 
-<!-- HIDDEN REPORT: THIS IS THE CONTENT CONVERTED INTO THE PNG -->
+<!-- REPORT IMAGE CONTENT -->
 
 <div id="reportCapture">
 
@@ -682,12 +616,10 @@ button:disabled {
       <strong id="imageTotal">0</strong>
       <span>Total Rooms</span>
     </div>
-
     <div class="report-stat occupied-stat">
       <strong id="imageOccupied">0</strong>
       <span>Occupied</span>
     </div>
-
     <div class="report-stat vacant-stat">
       <strong id="imageVacant">0</strong>
       <span>Vacant</span>
@@ -712,7 +644,6 @@ button:disabled {
   <div class="vacant-list" id="imageVacantRooms"></div>
 
   <div class="report-footer">ROOM REPORT</div>
-
 </div>
 
 <script>
@@ -732,7 +663,6 @@ button:disabled {
 
   function localISODate(date = new Date()) {
     const offset = date.getTimezoneOffset();
-
     return new Date(date.getTime() - offset * 60000)
       .toISOString().slice(0, 10);
   }
@@ -754,12 +684,19 @@ button:disabled {
   function invalidateImage() {
     generatedBlob = null;
     generatedFile = null;
-
     shareButton.disabled = true;
     downloadButton.disabled = true;
 
     document.getElementById('imagePreview').classList.remove('show');
-    document.getElementById('generatedImage').removeAttribute('src');
+
+    const img = document.getElementById('generatedImage');
+
+    if (img.dataset.oldUrl) {
+      URL.revokeObjectURL(img.dataset.oldUrl);
+      delete img.dataset.oldUrl;
+    }
+
+    img.removeAttribute('src');
   }
 
   function markRoomChanged(card) {
@@ -768,8 +705,54 @@ button:disabled {
     updateSummary();
   }
 
-  function roomName(card) {
-    return card.querySelector('.room-name').value.trim();
+  function getVacatingDate(card) {
+
+    const day = card.querySelector('.checkout-day').value.trim();
+    const month = card.querySelector('.checkout-month').value;
+    const year = card.querySelector('.checkout-year').value.trim();
+
+    if (!day || !month || !year) return '';
+
+    const d = Number(day);
+    const m = Number(month);
+    const y = Number(year);
+
+    if (!Number.isInteger(d) || !Number.isInteger(m) ||
+        !Number.isInteger(y) || y < 1900 || y > 2200) {
+      return '';
+    }
+
+    const date = new Date(y, m - 1, d);
+
+    if (date.getFullYear() !== y ||
+        date.getMonth() !== m - 1 ||
+        date.getDate() !== d) {
+      return '';
+    }
+
+    return `${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+  }
+
+  function getVacatingTime(card) {
+
+    const hour = card.querySelector('.checkout-hour').value.trim();
+    const minute = card.querySelector('.checkout-minute').value.trim();
+    const ampm = card.querySelector('.checkout-ampm').value;
+
+    if (!hour || !minute || !ampm) return '';
+
+    const h = Number(hour);
+    const m = Number(minute);
+
+    if (!Number.isInteger(h) || h < 1 || h > 12 ||
+        !Number.isInteger(m) || m < 0 || m > 59) {
+      return '';
+    }
+
+    let h24 = h % 12;
+    if (ampm === 'PM') h24 += 12;
+
+    return `${String(h24).padStart(2,'0')}:${String(m).padStart(2,'0')}`;
   }
 
   function makeRoom(name = '') {
@@ -783,6 +766,15 @@ button:disabled {
 
     const defaultName = name || `Room ${roomCards().length + 1}`;
 
+    const monthOptions = [
+      ['01','January'],['02','February'],['03','March'],
+      ['04','April'],['05','May'],['06','June'],
+      ['07','July'],['08','August'],['09','September'],
+      ['10','October'],['11','November'],['12','December']
+    ].map(([value,label]) =>
+      `<option value="${value}">${label}</option>`
+    ).join('');
+
     card.innerHTML = `
       <div class="room-top">
         <span class="room-number">Room entry</span>
@@ -793,29 +785,44 @@ button:disabled {
 
         <div class="field full">
           <label>ROOM NAME / NUMBER</label>
-          <input
-            class="room-name"
-            type="text"
+          <input class="room-name" type="text"
             value="${escapeHtml(defaultName)}"
             placeholder="e.g. Room 101">
         </div>
 
         <div class="field full">
           <label>CUSTOMER NAME</label>
-          <input
-            class="occupant"
-            type="text"
+          <input class="occupant" type="text"
             placeholder="Enter customer name">
         </div>
 
         <div class="field full">
           <label>VACATING DATE</label>
-          <input class="checkout-date" type="date">
+          <div class="date-fields">
+            <input class="checkout-day" type="number"
+              min="1" max="31" placeholder="Day" inputmode="numeric">
+            <select class="checkout-month">
+              <option value="">Month</option>
+              ${monthOptions}
+            </select>
+            <input class="checkout-year" type="number"
+              min="1900" max="2200" placeholder="Year" inputmode="numeric">
+          </div>
         </div>
 
         <div class="field full">
           <label>VACATING TIME</label>
-          <input class="checkout-time" type="time">
+          <div class="time-fields">
+            <input class="checkout-hour" type="number"
+              min="1" max="12" placeholder="Hour" inputmode="numeric">
+            <input class="checkout-minute" type="number"
+              min="0" max="59" placeholder="Minute" inputmode="numeric">
+            <select class="checkout-ampm">
+              <option value="">AM/PM</option>
+              <option value="AM">AM</option>
+              <option value="PM">PM</option>
+            </select>
+          </div>
         </div>
 
       </div>
@@ -831,12 +838,8 @@ button:disabled {
 
           <div class="field full">
             <label>AMOUNT PENDING (₹)</label>
-            <input
-              class="payment-amount"
-              type="number"
-              min="0.01"
-              step="0.01"
-              placeholder="Enter pending amount">
+            <input class="payment-amount" type="number"
+              min="0.01" step="0.01" placeholder="Enter pending amount">
           </div>
 
           <div class="field full">
@@ -903,15 +906,8 @@ button:disabled {
     });
 
     card.querySelectorAll('input, select').forEach(input => {
-
-      input.addEventListener('input', () => {
-        markRoomChanged(card);
-      });
-
-      input.addEventListener('change', () => {
-        markRoomChanged(card);
-      });
-
+      input.addEventListener('input', () => markRoomChanged(card));
+      input.addEventListener('change', () => markRoomChanged(card));
     });
 
     card.querySelector('.remove-btn').addEventListener('click', () => {
@@ -972,30 +968,19 @@ button:disabled {
       deadline = `${date ? formatDate(date) : ''}${time ? ' – ' + formatTime(time) : ''}`;
     }
 
-    return {
-      amount,
-      type,
-      deadline,
-      urgent
-    };
+    return {amount, type, deadline, urgent};
   }
 
   function getData() {
 
-    return roomCards().map(card => {
-
-      const payment = getPaymentData(card);
-
-      return {
-        card,
-        name: roomName(card),
-        occupant: card.querySelector('.occupant').value.trim(),
-        date: card.querySelector('.checkout-date').value,
-        time: card.querySelector('.checkout-time').value,
-        payment
-      };
-
-    });
+    return roomCards().map(card => ({
+      card,
+      name: card.querySelector('.room-name').value.trim(),
+      occupant: card.querySelector('.occupant').value.trim(),
+      date: getVacatingDate(card),
+      time: getVacatingTime(card),
+      payment: getPaymentData(card)
+    }));
   }
 
   function formatDate(date) {
@@ -1032,16 +1017,15 @@ button:disabled {
 
     if (!time) return '';
 
-    const parts = time.split(':');
-    let hour = Number(parts[0]);
-    const minute = parts[1];
+    const [hourText, minute] = time.split(':');
+    let hour = Number(hourText);
 
     const ampm = hour >= 12 ? 'PM' : 'AM';
 
     hour = hour % 12;
     if (hour === 0) hour = 12;
 
-    return `${String(hour).padStart(2, '0')}:${minute} ${ampm}`;
+    return `${String(hour).padStart(2,'0')}:${minute} ${ampm}`;
   }
 
   function updateSummary() {
@@ -1061,15 +1045,11 @@ button:disabled {
     document.getElementById('checkoutStat').textContent = checkouts;
 
     roomCards().forEach(card => {
-
-      const hasOccupant =
-        !!card.querySelector('.occupant').value.trim();
-
+      const hasOccupant = !!card.querySelector('.occupant').value.trim();
       const status = card.querySelector('.status');
 
       status.textContent = hasOccupant ? 'Occupied' : 'Vacant';
       status.classList.toggle('occupied', hasOccupant);
-
     });
   }
 
@@ -1079,25 +1059,28 @@ button:disabled {
 
     for (const room of data) {
 
-      // An untouched room is allowed to remain blank.
       if (room.card.dataset.dirty !== 'true') continue;
 
       const missing = [];
 
+      const day = room.card.querySelector('.checkout-day').value.trim();
+      const month = room.card.querySelector('.checkout-month').value;
+      const year = room.card.querySelector('.checkout-year').value.trim();
+
+      const hour = room.card.querySelector('.checkout-hour').value.trim();
+      const minute = room.card.querySelector('.checkout-minute').value.trim();
+      const ampm = room.card.querySelector('.checkout-ampm').value;
+
       if (!room.name) missing.push('Room name');
       if (!room.occupant) missing.push('Customer name');
-      if (!room.date) {
-        missing.push('Vacating date');
-      } else {
-        const date = new Date(room.date + 'T00:00:00');
 
-        if (Number.isNaN(date.getTime()) ||
-            date.toISOString().slice(0, 10) !== room.date) {
-          missing.push('Valid vacating date');
-        }
+      if (!day || !month || !year || !room.date) {
+        missing.push('Valid vacating date (Day, Month and Year)');
       }
 
-      if (!room.time) missing.push('Vacating time');
+      if (!hour || !minute || !ampm || !room.time) {
+        missing.push('Valid vacating time (Hour, Minute and AM/PM)');
+      }
 
       if (room.payment) {
 
@@ -1112,7 +1095,6 @@ button:disabled {
         }
 
         if (room.payment.type === 'custom') {
-
           if (!room.card.querySelector('.collection-date').value) {
             missing.push('Custom collection date');
           }
@@ -1136,10 +1118,14 @@ button:disabled {
           firstMissing = room.card.querySelector('.room-name');
         } else if (!room.occupant) {
           firstMissing = room.card.querySelector('.occupant');
-        } else if (!room.date) {
-          firstMissing = room.card.querySelector('.checkout-date');
-        } else if (!room.time) {
-          firstMissing = room.card.querySelector('.checkout-time');
+        } else if (!day || !month || !year || !room.date) {
+          if (!day) firstMissing = room.card.querySelector('.checkout-day');
+          else if (!month) firstMissing = room.card.querySelector('.checkout-month');
+          else firstMissing = room.card.querySelector('.checkout-year');
+        } else if (!hour || !minute || !ampm || !room.time) {
+          if (!hour) firstMissing = room.card.querySelector('.checkout-hour');
+          else if (!minute) firstMissing = room.card.querySelector('.checkout-minute');
+          else firstMissing = room.card.querySelector('.checkout-ampm');
         } else if (room.payment) {
           if (!Number.isFinite(room.payment.amount) || room.payment.amount <= 0) {
             firstMissing = room.card.querySelector('.payment-amount');
@@ -1157,10 +1143,7 @@ button:disabled {
 
         if (firstMissing) {
           firstMissing.focus();
-          firstMissing.scrollIntoView({
-            behavior:'smooth',
-            block:'center'
-          });
+          firstMissing.scrollIntoView({behavior:'smooth', block:'center'});
         }
 
         return false;
@@ -1183,10 +1166,8 @@ button:disabled {
     const occupied = data.filter(r => r.occupant);
     const vacant = data.filter(r => !r.occupant);
 
-    const selectedDate = reportDateInput.value;
-
     document.getElementById('imageReportDate').textContent =
-      formatReportDate(selectedDate);
+      formatReportDate(reportDateInput.value);
 
     document.getElementById('imageTotal').textContent = data.length;
     document.getElementById('imageOccupied').textContent = occupied.length;
@@ -1198,9 +1179,7 @@ button:disabled {
     if (!occupied.length) {
 
       rows.innerHTML = `
-        <tr>
-          <td colspan="4" class="no-rooms">No occupied rooms.</td>
-        </tr>
+        <tr><td colspan="4" class="no-rooms">No occupied rooms.</td></tr>
       `;
 
     } else {
@@ -1218,7 +1197,6 @@ button:disabled {
 
         rows.appendChild(mainRow);
 
-        // Add a separate payment reminder directly below this room.
         if (room.payment) {
 
           const paymentRow = document.createElement('tr');
@@ -1230,12 +1208,12 @@ button:disabled {
             <td colspan="4">
               <div class="payment-reminder ${colourClass}">
                 <span class="payment-amount">
-                  PAYMENT PENDING: ${escapeHtml(
+                  PAYMENT PENDING: ₹${escapeHtml(
                     room.payment.amount.toLocaleString('en-IN', {
                       minimumFractionDigits:2,
                       maximumFractionDigits:2
                     })
-                  )} 
+                  )}
                 </span>
                 <span class="payment-deadline">
                   Collect by: ${escapeHtml(room.payment.deadline)}
@@ -1260,11 +1238,9 @@ button:disabled {
     } else {
 
       vacant.forEach(room => {
-
         const chip = document.createElement('div');
         chip.className = 'vacant-chip';
         chip.textContent = room.name;
-
         vacantContainer.appendChild(chip);
       });
     }
@@ -1289,7 +1265,6 @@ button:disabled {
 
       const report = document.getElementById('reportCapture');
 
-      // Allow the browser to finish laying out the report.
       await new Promise(resolve => requestAnimationFrame(resolve));
 
       const canvas = await html2canvas(report, {
@@ -1303,9 +1278,7 @@ button:disabled {
         canvas.toBlob(resolve, 'image/png');
       });
 
-      if (!blob) {
-        throw new Error('Could not create the PNG image.');
-      }
+      if (!blob) throw new Error('Could not create the PNG image.');
 
       generatedBlob = blob;
 
@@ -1316,7 +1289,6 @@ button:disabled {
       );
 
       const imageUrl = URL.createObjectURL(blob);
-
       const imageElement = document.getElementById('generatedImage');
 
       if (imageElement.dataset.oldUrl) {
@@ -1405,8 +1377,6 @@ button:disabled {
     setTimeout(() => URL.revokeObjectURL(url), 1500);
   }
 
-  // Generate the requested number of rooms.
-
   document.getElementById('generateBtn').addEventListener('click', () => {
 
     const count = Number.parseInt(countInput.value, 10);
@@ -1432,31 +1402,23 @@ button:disabled {
     invalidateImage();
   });
 
-  // Add another room.
-
   document.getElementById('addRoomBtn').addEventListener('click', () => {
-
     makeRoom(`Room ${roomCards().length + 1}`);
-
     updateRoomLabels();
     updateSummary();
     invalidateImage();
   });
-
-  // Report date changes invalidate the previous image.
 
   reportDateInput.addEventListener('change', () => {
     updateSummary();
     invalidateImage();
   });
 
-  // Image buttons.
-
   createButton.addEventListener('click', createImage);
   shareButton.addEventListener('click', shareImage);
   downloadButton.addEventListener('click', downloadImage);
 
-  // Initial setup: today's date and nine rooms.
+  // Initial setup
 
   reportDateInput.value = localISODate();
 
