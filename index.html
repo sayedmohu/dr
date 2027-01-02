@@ -5,116 +5,185 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Room Report</title>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
 <style>
 :root {
-  --ink:#24313b;
+  --ink:#263442;
   --muted:#718096;
-  --line:#e5e9ed;
-  --teal:#287c78;
-  --teal-light:#eaf4f2;
-  --green:#43866b;
-  --bg:#f5f7f7;
-  --amber:#f59e0b;
-  --red:#ef4444;
+  --line:#e5eaf0;
+  --white:#ffffff;
+  --teal:#287f78;
+  --teal-dark:#206b65;
+  --green:#27845b;
+  --green-bg:#edf7f1;
+  --soft:#f6f9fa;
+  --amber:#F59E0B;
+  --red:#EF4444;
 }
 
 * { box-sizing:border-box; }
 
 body {
   margin:0;
-  background:var(--bg);
+  background:#f3f6f7;
   color:var(--ink);
   font-family:Arial,Helvetica,sans-serif;
 }
 
 .wrap {
-  max-width:1050px;
-  margin:auto;
-  padding:22px 14px 45px;
+  max-width:950px;
+  margin:0 auto;
+  padding:24px 15px 45px;
 }
 
-.card {
-  background:#fff;
-  border:1px solid var(--line);
-  border-radius:14px;
-  padding:18px;
-  margin-bottom:15px;
-  box-shadow:0 3px 14px rgba(20,40,50,.04);
+header {
+  margin-bottom:20px;
 }
 
 h1 {
   margin:0;
-  font-size:23px;
-  color:#263b43;
-}
-
-h2 {
-  margin:0 0 15px;
-  font-size:17px;
+  font-size:25px;
+  letter-spacing:-.4px;
+  color:#263c49;
 }
 
 .sub {
-  color:var(--muted);
+  margin-top:6px;
   font-size:13px;
-  margin-top:5px;
+  color:var(--muted);
 }
 
-.header {
-  margin-bottom:18px;
+.card {
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:19px;
+  margin-bottom:15px;
+  box-shadow:0 5px 20px rgba(25,45,55,.045);
 }
 
-.report-date-row {
-  display:flex;
-  align-items:center;
-  gap:12px;
-  flex-wrap:wrap;
-  margin-top:15px;
-}
-
-input,select {
-  width:100%;
-  min-width:0;
-  border:1px solid #d5dde1;
-  border-radius:9px;
-  padding:10px;
-  background:white;
-  color:var(--ink);
-  font-size:14px;
-}
-
-input:focus,select:focus {
-  outline:2px solid #d7ebe7;
-  border-color:var(--teal);
+h2 {
+  font-size:16px;
+  margin:0 0 15px;
 }
 
 label {
   display:block;
   font-size:11px;
   font-weight:700;
-  color:#65747c;
-  margin-bottom:6px;
+  color:#60717d;
+  margin-bottom:7px;
+  letter-spacing:.2px;
 }
 
-.date-box {
-  max-width:220px;
+input, select {
+  width:100%;
+  min-width:0;
+  border:1px solid #d5dfe4;
+  border-radius:9px;
+  padding:11px;
+  font-size:14px;
+  background:#fff;
+  color:var(--ink);
 }
 
-.day-label {
-  color:var(--teal);
+input:focus, select:focus {
+  outline:3px solid #dcefeb;
+  border-color:#72aaa3;
+}
+
+button {
+  border:0;
+  border-radius:9px;
+  padding:12px 16px;
   font-size:13px;
   font-weight:700;
-  margin-top:5px;
+  cursor:pointer;
+  transition:.15s;
+}
+
+button:active { transform:translateY(1px); }
+
+button:disabled {
+  opacity:.4;
+  cursor:not-allowed;
+}
+
+.primary {
+  background:var(--teal);
+  color:white;
+}
+
+.primary:hover { background:var(--teal-dark); }
+
+.secondary {
+  background:#eaf3f2;
+  color:#286e68;
+}
+
+.outline {
+  background:white;
+  color:#286e68;
+  border:1px solid #cbdedb;
+}
+
+.green {
+  background:#27845b;
+  color:white;
+}
+
+.danger {
+  background:#fff1f1;
+  color:#c24141;
+  padding:8px 11px;
+}
+
+.setup {
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:12px;
+  align-items:end;
+}
+
+.hint, .note {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.5;
+  margin:10px 0 0;
+}
+
+.section-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-bottom:14px;
+}
+
+.section-head h2 { margin:0; }
+
+.count-pill {
+  background:#eaf4f1;
+  color:#28786e;
+  border-radius:30px;
+  padding:6px 11px;
+  font-size:12px;
+  font-weight:700;
+}
+
+.date-report {
+  max-width:280px;
 }
 
 .rooms {
   display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-columns:1fr 1fr;
   gap:12px;
 }
 
-.room-card {
+.room {
   border:1px solid var(--line);
   border-radius:12px;
   padding:14px;
@@ -125,60 +194,61 @@ label {
   display:flex;
   justify-content:space-between;
   align-items:center;
-  margin-bottom:12px;
+  gap:8px;
+  margin-bottom:13px;
 }
 
-.room-title {
-  font-weight:700;
+.room-number {
   font-size:14px;
+  font-weight:700;
 }
 
 .status {
   font-size:11px;
+  font-weight:700;
   padding:5px 9px;
-  border-radius:20px;
-  background:#f0f2f3;
-  color:#687780;
+  border-radius:30px;
+  background:#f0f2f4;
+  color:#718096;
 }
 
 .status.occupied {
-  background:#e8f4ed;
-  color:#347653;
+  background:#eaf5ef;
+  color:#27845b;
 }
 
 .fields {
   display:grid;
   grid-template-columns:1fr 1fr;
-  gap:10px;
+  gap:11px;
 }
 
-.full { grid-column:1/-1; }
+.field.full { grid-column:1/-1; }
 
-.date-fields {
-  display:grid;
-  grid-template-columns:.8fr 1.2fr 1fr;
-  gap:6px;
+.field input, .field select {
+  padding:10px;
+  font-size:13px;
 }
 
-.time-fields {
-  display:grid;
-  grid-template-columns:1fr 1fr 1fr;
-  gap:6px;
+.room-actions {
+  display:flex;
+  justify-content:flex-end;
+  margin-top:12px;
 }
 
-.payment-entry {
+.payment-input {
   border-top:1px solid var(--line);
-  margin-top:13px;
-  padding-top:12px;
+  margin-top:14px;
+  padding-top:13px;
 }
 
 .payment-toggle {
   display:flex;
   align-items:center;
-  gap:8px;
+  gap:9px;
   font-size:13px;
   font-weight:700;
-  color:#45545d;
+  color:#475967;
 }
 
 .payment-toggle input {
@@ -189,901 +259,1216 @@ label {
 
 .payment-fields {
   display:none;
-  margin-top:12px;
-  gap:10px;
+  margin-top:13px;
+  gap:11px;
 }
 
-.payment-fields.visible {
+.payment-fields.show {
   display:grid;
 }
 
-.payment-fields .full {
-  grid-column:1/-1;
+.payment-fields .field { min-width:0; }
+
+.payment-fields .field.full { grid-column:1/-1; }
+
+.summary {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
 }
 
-.remove-row {
-  display:flex;
-  justify-content:flex-end;
-  margin-top:12px;
-}
-
-button {
-  border:0;
-  border-radius:9px;
-  padding:11px 15px;
-  font-weight:700;
-  font-size:13px;
-  cursor:pointer;
-}
-
-button:disabled {
-  opacity:.45;
-  cursor:not-allowed;
-}
-
-.primary {
-  background:var(--teal);
-  color:white;
-}
-
-.secondary {
-  background:#eaf3f2;
-  color:#286b67;
-}
-
-.outline {
-  background:#fff;
+.stat {
+  background:#f8fafb;
   border:1px solid var(--line);
-  color:#45545d;
+  border-radius:11px;
+  padding:13px 8px;
+  text-align:center;
 }
 
-.remove-btn {
-  background:#fff0f0;
-  color:#bd4545;
-  padding:8px 11px;
+.stat strong {
+  display:block;
+  font-size:24px;
+  line-height:1.2;
 }
+
+.stat span {
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+  margin-top:5px;
+}
+
+.stat.green-stat strong { color:var(--green); }
 
 .actions {
   display:flex;
   flex-wrap:wrap;
   gap:9px;
-  margin-top:14px;
+  margin-top:13px;
 }
 
-.note {
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.5;
-  margin:10px 0 0;
-}
-
-.summary {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:10px;
-}
-
-.stat {
+.image-preview {
+  display:none;
+  margin-top:17px;
+  padding:12px;
+  background:#f6f8f9;
   border:1px solid var(--line);
-  border-radius:11px;
-  padding:13px;
+  border-radius:12px;
   text-align:center;
-  background:#fafcfc;
 }
 
-.stat strong {
+.image-preview.show { display:block; }
+
+.image-preview img {
   display:block;
-  font-size:25px;
+  max-width:100%;
+  height:auto;
+  margin:0 auto;
+  border-radius:5px;
+  box-shadow:0 3px 12px rgba(0,0,0,.08);
 }
 
-.stat span {
+.preview-note {
   color:var(--muted);
   font-size:12px;
+  margin:0 0 10px;
 }
 
-.stat.green strong { color:var(--green); }
+/* Generated image report */
 
-.report {
+#reportCapture {
+  position:fixed;
+  left:-10000px;
+  top:0;
+  width:760px;
   background:#fff;
-  border:1px solid #e4e9e9;
-  border-radius:12px;
-  padding:22px;
-  overflow:hidden;
+  padding:30px;
+  color:#263442;
+  font-family:Arial,Helvetica,sans-serif;
 }
 
-.report-head {
-  border-bottom:2px solid #dcebe7;
-  padding-bottom:14px;
-  margin-bottom:16px;
+.report-header {
+  border-bottom:2px solid #dce9e6;
+  padding-bottom:17px;
+  margin-bottom:18px;
 }
 
-.report-head h2 {
-  margin:0;
-  font-size:25px;
-  color:#285b59;
-  letter-spacing:.4px;
+.report-title {
+  font-size:29px;
+  font-weight:800;
+  color:#285f5a;
+  letter-spacing:.5px;
 }
 
 .report-date {
-  color:#617b7a;
-  font-size:13px;
+  font-size:14px;
+  color:#657b80;
   margin-top:7px;
 }
 
 .report-summary {
   display:grid;
   grid-template-columns:repeat(3,1fr);
-  gap:9px;
-  margin-bottom:20px;
+  gap:12px;
+  margin-bottom:22px;
 }
 
 .report-stat {
-  background:#f0f6f5;
-  border-radius:9px;
-  padding:12px 8px;
+  background:#f1f6f6;
+  border:1px solid #e3eceb;
+  border-radius:10px;
+  padding:13px;
   text-align:center;
 }
 
 .report-stat strong {
   display:block;
-  font-size:22px;
-  color:#315f5c;
+  font-size:27px;
+  color:#315e5a;
 }
 
 .report-stat span {
-  font-size:11px;
-  color:#657c79;
+  display:block;
+  font-size:12px;
+  color:#687b80;
+  margin-top:4px;
 }
 
-.section-title {
-  background:#eaf3f1;
-  color:#315f5c;
+.report-stat.occupied-stat {
+  background:#edf6f0;
+  border-color:#dcece1;
+}
+
+.report-stat.occupied-stat strong { color:#27845b; }
+
+.report-stat.vacant-stat {
+  background:#f3f5f6;
+}
+
+.report-section-title {
+  background:#eaf2f1;
+  color:#286b65;
+  font-size:14px;
+  font-weight:800;
   padding:10px 12px;
   border-radius:7px;
-  font-size:13px;
-  font-weight:700;
-  margin:16px 0 10px;
-}
-
-.table-scroll {
-  overflow-x:auto;
-  width:100%;
+  margin:0 0 10px;
+  letter-spacing:.3px;
 }
 
 .report-table {
   width:100%;
   border-collapse:collapse;
-  font-size:12px;
-  min-width:690px;
+  table-layout:fixed;
+  margin-bottom:20px;
 }
 
 .report-table th {
   text-align:left;
-  padding:10px 8px;
-  color:#52656a;
   background:#f7f9f9;
-  border-bottom:1px solid #dfe7e6;
-  font-size:11px;
+  color:#718087;
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:.4px;
+  padding:10px 8px;
+  border-bottom:1px solid #e5ebeb;
 }
 
 .report-table td {
-  padding:11px 8px;
+  padding:12px 8px;
   border-bottom:1px solid #edf0f0;
+  font-size:12px;
   vertical-align:middle;
+  overflow-wrap:anywhere;
 }
 
-.report-table tr:last-child td {
-  border-bottom:0;
-}
+.report-table th:nth-child(1),
+.report-table td:nth-child(1) { width:21%; }
 
-.payment-cell {
+.report-table th:nth-child(2),
+.report-table td:nth-child(2) { width:29%; }
+
+.report-table th:nth-child(3),
+.report-table td:nth-child(3) { width:27%; }
+
+.report-table th:nth-child(4),
+.report-table td:nth-child(4) { width:23%; }
+
+.room-name-report {
   font-weight:700;
-  text-align:center;
-  border-radius:5px;
+  color:#315b59;
 }
 
-.payment-cell.normal {
-  background:#f59e0b;
+.payment-row td {
+  padding:0 8px 12px;
+  border-bottom:1px solid #edf0f0;
+}
+
+.payment-reminder {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:9px 11px;
+  border-radius:6px;
+  font-size:11px;
+  margin-top:1px;
+}
+
+.payment-reminder.amber {
+  background:#fff0cf;
   color:#422006;
 }
 
-.payment-cell.urgent {
-  background:#ef4444;
+.payment-reminder.red {
+  background:#EF4444;
   color:#fff;
 }
 
-.collect-cell {
+.payment-amount {
+  font-size:13px;
+  font-weight:800;
+  white-space:nowrap;
+}
+
+.payment-deadline {
   font-size:11px;
-  line-height:1.4;
+  text-align:right;
+  font-weight:600;
 }
 
 .vacant-list {
   display:flex;
   flex-wrap:wrap;
   gap:8px;
+  margin-top:10px;
 }
 
 .vacant-chip {
-  background:#edf5f0;
-  color:#42765d;
+  background:#edf5ef;
+  color:#34734e;
+  border:1px solid #dcebe0;
+  padding:8px 12px;
   border-radius:7px;
-  padding:8px 11px;
   font-size:12px;
   font-weight:700;
 }
 
-.empty {
-  color:#87949a;
+.no-rooms {
+  color:#7b898e;
   font-size:12px;
-  padding:10px 2px;
+  padding:12px 4px;
 }
 
-.preview {
-  background:#f8fafb;
-  border:1px dashed #d4dddd;
-  border-radius:10px;
-  padding:13px;
-  white-space:pre-wrap;
-  font-size:13px;
-  line-height:1.55;
-  overflow-wrap:anywhere;
-  min-height:65px;
+.report-footer {
+  border-top:1px solid #e5ecea;
+  margin-top:22px;
+  padding-top:12px;
+  text-align:center;
+  font-size:10px;
+  color:#94a2a3;
 }
+
+/* Mobile adjustments */
 
 @media(max-width:650px) {
-  .wrap { padding:15px 10px 30px; }
-  .card { padding:14px; }
+  .wrap { padding:18px 11px 35px; }
+  .card { padding:15px; }
   .rooms { grid-template-columns:1fr; }
-  .report { padding:14px; }
-  .report-head h2 { font-size:21px; }
+  .summary { grid-template-columns:repeat(2,1fr); }
+  h1 { font-size:22px; }
+  .date-report { max-width:none; }
+  .setup { grid-template-columns:1fr; }
+  .setup button { width:100%; }
+  .actions button { flex:1 1 100%; }
 }
 
-@media print {
-  body { background:white; }
-  .wrap { padding:0; }
-}
+/* Print is not used for image generation */
 </style>
 </head>
 
 <body>
+
 <div class="wrap">
 
-  <div class="header">
-    <h1>ROOM REPORT</h1>
-    <div class="sub">Enter room details and prepare the daily report.</div>
+  <header>
+    <h1>Room Report</h1>
+    <div class="sub">Enter room details and create your daily room report image.</div>
+  </header>
 
-    <div class="report-date-row">
-      <div class="date-box">
-        <label for="reportDate">REPORT DATE</label>
-        <input type="date" id="reportDate">
-        <div class="day-label" id="selectedDay"></div>
-      </div>
-    </div>
-  </div>
+  <!-- REPORT DATE -->
 
   <section class="card">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
-      <h2>Room Details</h2>
-      <span id="roomCount" class="sub">9 rooms</span>
+    <h2>1. Report date</h2>
+
+    <div class="date-report">
+      <label for="reportDate">SELECT REPORT DATE</label>
+      <input type="date" id="reportDate">
+    </div>
+
+    <p class="hint">
+      The report date defaults to today. You can change it whenever needed.
+    </p>
+  </section>
+
+  <!-- ROOM COUNT -->
+
+  <section class="card">
+    <h2>2. Set the number of rooms</h2>
+
+    <div class="setup">
+      <div>
+        <label for="roomCount">HOW MANY ROOMS?</label>
+        <input
+          id="roomCount"
+          type="number"
+          min="1"
+          max="200"
+          value="9"
+          inputmode="numeric">
+      </div>
+
+      <button class="primary" id="generateBtn">Generate Rooms</button>
+    </div>
+
+    <p class="hint">
+      You can change room names, add more rooms or remove rooms.
+    </p>
+  </section>
+
+  <!-- ROOM DETAILS -->
+
+  <section class="card">
+    <div class="section-head">
+      <h2>3. Enter room details</h2>
+      <span class="count-pill" id="roomPill">9 rooms</span>
     </div>
 
     <div class="rooms" id="rooms"></div>
 
     <div class="actions">
-      <button class="secondary" id="addRoomBtn">＋ Add Room</button>
+      <button class="secondary" id="addRoomBtn">＋ Add another room</button>
     </div>
 
     <p class="note">
-      Leave a room untouched if it is vacant. If you enter any room details,
-      complete the room name, customer name, vacating date and vacating time.
-      Payment information is optional.
+      Leave a room untouched if it is vacant. If you edit a room, complete all its room details.
+      Enable payment tracking only when that room has an outstanding payment.
     </p>
   </section>
 
+  <!-- SUMMARY -->
+
   <section class="card">
-    <h2>Room Summary</h2>
+    <h2>4. Room summary</h2>
+
     <div class="summary">
       <div class="stat">
         <strong id="totalStat">9</strong>
-        <span>Total Rooms</span>
+        <span>Total rooms</span>
       </div>
-      <div class="stat green">
+
+      <div class="stat green-stat">
         <strong id="occupiedStat">0</strong>
         <span>Occupied</span>
       </div>
+
       <div class="stat">
         <strong id="vacantStat">9</strong>
         <span>Vacant</span>
       </div>
+
+      <div class="stat">
+        <strong id="checkoutStat">0</strong>
+        <span>Checkouts on report date</span>
+      </div>
     </div>
   </section>
+
+  <!-- IMAGE ACTIONS -->
 
   <section class="card">
-    <h2>Report</h2>
+    <h2>5. Create and share your image</h2>
 
-    <div class="actions" style="margin-top:0;margin-bottom:14px;">
-      <button class="primary" id="createReportBtn">Create Report</button>
-      <button class="outline" id="shareMessageBtn" disabled>Share Message</button>
-      <button class="outline" id="shareImageBtn" disabled>Share Image</button>
+    <div class="actions">
+      <button class="primary" id="createImageBtn">Create Image</button>
+      <button class="green" id="shareImageBtn" disabled>Share Image</button>
+      <button class="outline" id="downloadImageBtn" disabled>Download Image</button>
     </div>
 
-    <div id="visualReport" class="report">
-      <div class="empty">Your report will appear here after you click Create Report.</div>
-    </div>
+    <p class="note">
+      First create the image. Then you can share it through your phone's sharing menu or download it directly to your device.
+      If you change any room details or the report date, create the image again.
+    </p>
 
-    <h2 style="margin-top:20px;">WhatsApp Message</h2>
-    <div class="preview" id="messagePreview">Your WhatsApp message will appear here.</div>
+    <div class="image-preview" id="imagePreview">
+      <p class="preview-note">Your generated room report image:</p>
+      <img id="generatedImage" alt="Generated room report">
+    </div>
   </section>
+
+</div>
+
+<!-- HIDDEN REPORT: THIS IS THE CONTENT CONVERTED INTO THE PNG -->
+
+<div id="reportCapture">
+
+  <div class="report-header">
+    <div class="report-title">ROOM REPORT</div>
+    <div class="report-date" id="imageReportDate"></div>
+  </div>
+
+  <div class="report-summary">
+    <div class="report-stat">
+      <strong id="imageTotal">0</strong>
+      <span>Total Rooms</span>
+    </div>
+
+    <div class="report-stat occupied-stat">
+      <strong id="imageOccupied">0</strong>
+      <span>Occupied</span>
+    </div>
+
+    <div class="report-stat vacant-stat">
+      <strong id="imageVacant">0</strong>
+      <span>Vacant</span>
+    </div>
+  </div>
+
+  <div class="report-section-title">OCCUPIED ROOMS</div>
+
+  <table class="report-table">
+    <thead>
+      <tr>
+        <th>Room</th>
+        <th>Customer</th>
+        <th>Vacating Date</th>
+        <th>Vacating Time</th>
+      </tr>
+    </thead>
+    <tbody id="imageOccupiedRows"></tbody>
+  </table>
+
+  <div class="report-section-title">VACANT ROOMS</div>
+  <div class="vacant-list" id="imageVacantRooms"></div>
+
+  <div class="report-footer">ROOM REPORT</div>
 
 </div>
 
 <script>
 (() => {
+
   const roomsEl = document.getElementById('rooms');
+  const countInput = document.getElementById('roomCount');
   const reportDateInput = document.getElementById('reportDate');
-  const visualReport = document.getElementById('visualReport');
-  const messagePreview = document.getElementById('messagePreview');
+
+  const createButton = document.getElementById('createImageBtn');
+  const shareButton = document.getElementById('shareImageBtn');
+  const downloadButton = document.getElementById('downloadImageBtn');
 
   let nextId = 1;
-  let latestMessage = '';
-  let reportReady = false;
+  let generatedBlob = null;
+  let generatedFile = null;
 
-  const monthNames = [
-    'January','February','March','April','May','June',
-    'July','August','September','October','November','December'
-  ];
+  function localISODate(date = new Date()) {
+    const offset = date.getTimezoneOffset();
 
-  function localISODate() {
-    const d = new Date();
-    const offset = d.getTimezoneOffset();
-    return new Date(d.getTime() - offset * 60000)
-      .toISOString().slice(0,10);
+    return new Date(date.getTime() - offset * 60000)
+      .toISOString().slice(0, 10);
   }
 
   function escapeHtml(value) {
     return String(value).replace(/[&<>"']/g, c => ({
-      '&':'&amp;','<':'&lt;','>':'&gt;',
-      '"':'&quot;',"'":'&#39;'
+      '&':'&amp;',
+      '<':'&lt;',
+      '>':'&gt;',
+      '"':'&quot;',
+      "'":'&#39;'
     }[c]));
   }
 
-  function money(value) {
-    return '₹' + Number(value || 0).toLocaleString('en-IN', {
-      maximumFractionDigits:2
-    });
-  }
-
   function roomCards() {
-    return [...roomsEl.querySelectorAll('.room-card')];
+    return [...roomsEl.querySelectorAll('.room')];
   }
 
-  function invalidateReport() {
-    reportReady = false;
-    latestMessage = '';
+  function invalidateImage() {
+    generatedBlob = null;
+    generatedFile = null;
 
-    document.getElementById('shareMessageBtn').disabled = true;
-    document.getElementById('shareImageBtn').disabled = true;
+    shareButton.disabled = true;
+    downloadButton.disabled = true;
 
-    visualReport.innerHTML =
-      '<div class="empty">Room details changed. Click Create Report to update it.</div>';
-
-    messagePreview.textContent =
-      'Room details changed. Click Create Report to update the message.';
+    document.getElementById('imagePreview').classList.remove('show');
+    document.getElementById('generatedImage').removeAttribute('src');
   }
 
-  function updateDayLabel() {
-    if (!reportDateInput.value) {
-      document.getElementById('selectedDay').textContent = '';
-      return;
-    }
-
-    const d = new Date(reportDateInput.value + 'T00:00:00');
-    document.getElementById('selectedDay').textContent =
-      d.toLocaleDateString('en-IN', {weekday:'long'});
+  function markRoomChanged(card) {
+    card.dataset.dirty = 'true';
+    invalidateImage();
+    updateSummary();
   }
 
-  function makeRoom(name) {
+  function roomName(card) {
+    return card.querySelector('.room-name').value.trim();
+  }
+
+  function makeRoom(name = '') {
+
+    const id = nextId++;
     const card = document.createElement('div');
-    card.className = 'room-card';
-    card.dataset.id = nextId++;
+
+    card.className = 'room';
+    card.dataset.id = id;
     card.dataset.dirty = 'false';
 
-    const now = new Date();
-    const month = now.getMonth() + 1;
-    const year = now.getFullYear();
-
-    const monthOptions = monthNames.map((m,i) =>
-      `<option value="${i+1}" ${i+1 === month ? 'selected' : ''}>${m}</option>`
-    ).join('');
+    const defaultName = name || `Room ${roomCards().length + 1}`;
 
     card.innerHTML = `
       <div class="room-top">
-        <span class="room-title">Room Entry</span>
+        <span class="room-number">Room entry</span>
         <span class="status">Vacant</span>
       </div>
 
       <div class="fields">
-        <div class="full">
+
+        <div class="field full">
           <label>ROOM NAME / NUMBER</label>
-          <input class="room-name" value="${escapeHtml(name)}" placeholder="Room name">
+          <input
+            class="room-name"
+            type="text"
+            value="${escapeHtml(defaultName)}"
+            placeholder="e.g. Room 101">
         </div>
 
-        <div class="full">
+        <div class="field full">
           <label>CUSTOMER NAME</label>
-          <input class="occupant" placeholder="Customer name">
+          <input
+            class="occupant"
+            type="text"
+            placeholder="Enter customer name">
         </div>
 
-        <div class="full">
+        <div class="field full">
           <label>VACATING DATE</label>
-          <div class="date-fields">
-            <input class="checkout-day" type="number" min="1" max="31" placeholder="Day">
-            <select class="checkout-month">${monthOptions}</select>
-            <input class="checkout-year" type="number" min="2000" max="2100" value="${year}" placeholder="Year">
-          </div>
+          <input class="checkout-date" type="date">
         </div>
 
-        <div class="full">
+        <div class="field full">
           <label>VACATING TIME</label>
-          <div class="time-fields">
-            <input class="checkout-hour" type="text" inputmode="numeric" maxlength="2" placeholder="Hour">
-            <input class="checkout-minute" type="text" inputmode="numeric" maxlength="2" placeholder="Minute">
-            <select class="checkout-ampm">
-              <option value="AM">AM</option>
-              <option value="PM" selected>PM</option>
-            </select>
-          </div>
+          <input class="checkout-time" type="time">
         </div>
+
       </div>
 
-      <div class="payment-entry">
+      <div class="payment-input">
+
         <label class="payment-toggle">
-          <input type="checkbox" class="payment-enabled">
+          <input class="payment-enabled" type="checkbox">
           Payment pending
         </label>
 
         <div class="payment-fields">
-          <div>
+
+          <div class="field full">
             <label>AMOUNT PENDING (₹)</label>
-            <input class="pending-amount" type="number" min="0.01" step="0.01" placeholder="e.g. 500">
+            <input
+              class="payment-amount"
+              type="number"
+              min="0.01"
+              step="0.01"
+              placeholder="Enter pending amount">
           </div>
 
-          <div>
+          <div class="field full">
             <label>COLLECT BY</label>
-            <select class="collect-type">
-              <option value="">Choose</option>
-              <option value="urgent">Today – Urgent</option>
-              <option value="today">Today – Anytime</option>
+            <select class="collection-type">
+              <option value="today-urgent">Today – Urgent</option>
+              <option value="today-anytime">Today – Anytime</option>
               <option value="tomorrow">Tomorrow – Set time</option>
               <option value="custom">Custom date & time</option>
             </select>
           </div>
 
-          <div class="full collect-date-wrap" style="display:none;">
-            <label>COLLECTION DATE</label>
-            <input class="collect-date" type="date">
+          <div class="field full collection-time-field" style="display:none">
+            <label>COLLECTION TIME</label>
+            <input class="collection-time" type="time">
           </div>
 
-          <div class="full collect-time-wrap" style="display:none;">
-            <label>COLLECTION TIME</label>
-            <div class="time-fields">
-              <input class="collect-hour" type="text" inputmode="numeric" maxlength="2" placeholder="Hour">
-              <input class="collect-minute" type="text" inputmode="numeric" maxlength="2" placeholder="Minute">
-              <select class="collect-ampm">
-                <option value="AM">AM</option>
-                <option value="PM" selected>PM</option>
-              </select>
-            </div>
+          <div class="field full collection-custom-date" style="display:none">
+            <label>CUSTOM COLLECTION DATE</label>
+            <input class="collection-date" type="date">
           </div>
+
+          <div class="field full collection-custom-time" style="display:none">
+            <label>CUSTOM COLLECTION TIME</label>
+            <input class="collection-custom-time-input" type="time">
+          </div>
+
         </div>
       </div>
 
-      <div class="remove-row">
-        <button type="button" class="remove-btn">Remove Room</button>
+      <div class="room-actions">
+        <button class="danger remove-btn" type="button">Remove room</button>
       </div>
     `;
 
     roomsEl.appendChild(card);
 
-    card.querySelectorAll('input,select').forEach(input => {
+    const paymentToggle = card.querySelector('.payment-enabled');
+    const paymentFields = card.querySelector('.payment-fields');
+    const collectionType = card.querySelector('.collection-type');
+
+    function updateCollectionFields() {
+
+      const type = collectionType.value;
+
+      card.querySelector('.collection-time-field').style.display =
+        type === 'tomorrow' ? 'block' : 'none';
+
+      card.querySelector('.collection-custom-date').style.display =
+        type === 'custom' ? 'block' : 'none';
+
+      card.querySelector('.collection-custom-time').style.display =
+        type === 'custom' ? 'block' : 'none';
+    }
+
+    paymentToggle.addEventListener('change', () => {
+      paymentFields.classList.toggle('show', paymentToggle.checked);
+      markRoomChanged(card);
+    });
+
+    collectionType.addEventListener('change', () => {
+      updateCollectionFields();
+      markRoomChanged(card);
+    });
+
+    card.querySelectorAll('input, select').forEach(input => {
+
       input.addEventListener('input', () => {
-        card.dataset.dirty = 'true';
-        updateSummary();
-        invalidateReport();
+        markRoomChanged(card);
       });
 
       input.addEventListener('change', () => {
-        card.dataset.dirty = 'true';
-        updateSummary();
-        invalidateReport();
+        markRoomChanged(card);
       });
-    });
 
-    const paymentEnabled = card.querySelector('.payment-enabled');
-    const paymentFields = card.querySelector('.payment-fields');
-    paymentEnabled.addEventListener('change', () => {
-      paymentFields.classList.toggle('visible', paymentEnabled.checked);
-      card.dataset.dirty = 'true';
-      invalidateReport();
-    });
-
-    const collectType = card.querySelector('.collect-type');
-    const dateWrap = card.querySelector('.collect-date-wrap');
-    const timeWrap = card.querySelector('.collect-time-wrap');
-
-    collectType.addEventListener('change', () => {
-      const type = collectType.value;
-      dateWrap.style.display = ['tomorrow','custom'].includes(type) ? 'block' : 'none';
-      timeWrap.style.display = ['tomorrow','custom'].includes(type) ? 'block' : 'none';
-
-      if (type === 'tomorrow') {
-        const d = new Date();
-        d.setDate(d.getDate() + 1);
-        card.querySelector('.collect-date').value =
-          new Date(d.getTime() - d.getTimezoneOffset()*60000).toISOString().slice(0,10);
-      }
-
-      card.dataset.dirty = 'true';
-      invalidateReport();
     });
 
     card.querySelector('.remove-btn').addEventListener('click', () => {
       card.remove();
       updateRoomLabels();
       updateSummary();
-      invalidateReport();
+      invalidateImage();
     });
 
+    updateCollectionFields();
     updateRoomLabels();
     updateSummary();
   }
 
   function updateRoomLabels() {
-    roomCards().forEach((card,i) => {
-      card.querySelector('.room-title').textContent = `Room Entry ${i+1}`;
+
+    roomCards().forEach((card, index) => {
+      card.querySelector('.room-number').textContent =
+        `Room entry ${index + 1}`;
     });
-    document.getElementById('roomCount').textContent =
+
+    document.getElementById('roomPill').textContent =
       `${roomCards().length} rooms`;
+
+    countInput.value = roomCards().length;
   }
 
-  function getCheckoutDate(card) {
-    const day = Number(card.querySelector('.checkout-day').value);
-    const month = Number(card.querySelector('.checkout-month').value);
-    const year = Number(card.querySelector('.checkout-year').value);
+  function getPaymentData(card) {
 
-    if (!day || !month || !year) return '';
+    const enabled = card.querySelector('.payment-enabled').checked;
 
-    const d = new Date(year,month-1,day);
-    if (d.getFullYear() !== year || d.getMonth() !== month-1 || d.getDate() !== day) return '';
+    if (!enabled) return null;
 
-    return `${year}-${String(month).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
-  }
+    const amount = Number(card.querySelector('.payment-amount').value);
+    const type = card.querySelector('.collection-type').value;
 
-  function getTime(card, prefix) {
-    const hour = card.querySelector('.'+prefix+'hour').value.trim();
-    const minute = card.querySelector('.'+prefix+'minute').value.trim();
-    const ampm = card.querySelector('.'+prefix+'ampm').value;
+    let deadline = '';
+    let urgent = false;
 
-    if (!hour && !minute) return '';
-    const h = Number(hour), m = Number(minute);
-
-    if (!hour || !minute || !Number.isInteger(h) || !Number.isInteger(m) ||
-        h < 1 || h > 12 || m < 0 || m > 59) return '';
-
-    return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')} ${ampm}`;
-  }
-
-  function getCollection(card) {
-    if (!card.querySelector('.payment-enabled').checked) return null;
-
-    const amount = Number(card.querySelector('.pending-amount').value);
-    const type = card.querySelector('.collect-type').value;
-
-    let label = '';
-    let date = '';
-    let time = '';
-
-    if (type === 'urgent') label = 'Today – Urgent';
-    else if (type === 'today') label = 'Today – Anytime';
-    else if (type === 'tomorrow') {
-      date = card.querySelector('.collect-date').value;
-      time = getTime(card,'collect-');
-      label = 'Tomorrow';
-    } else if (type === 'custom') {
-      date = card.querySelector('.collect-date').value;
-      time = getTime(card,'collect-');
-      label = 'Custom';
+    if (type === 'today-urgent') {
+      deadline = 'Today – Urgent';
+      urgent = true;
     }
 
-    if (date && time) label = `${formatDate(date)}, ${time}`;
+    if (type === 'today-anytime') {
+      deadline = 'Today – Anytime';
+    }
+
+    if (type === 'tomorrow') {
+      const time = card.querySelector('.collection-time').value;
+      deadline = `Tomorrow${time ? ' – ' + formatTime(time) : ''}`;
+    }
+
+    if (type === 'custom') {
+      const date = card.querySelector('.collection-date').value;
+      const time = card.querySelector('.collection-custom-time-input').value;
+
+      deadline = `${date ? formatDate(date) : ''}${time ? ' – ' + formatTime(time) : ''}`;
+    }
 
     return {
       amount,
       type,
-      label,
-      date,
-      time,
-      urgent:type === 'urgent'
+      deadline,
+      urgent
     };
   }
 
   function getData() {
-    return roomCards().map(card => ({
-      card,
-      name:card.querySelector('.room-name').value.trim(),
-      occupant:card.querySelector('.occupant').value.trim(),
-      date:getCheckoutDate(card),
-      time:getTime(card,'checkout-'),
-      collection:getCollection(card)
-    }));
-  }
 
-  function validateRooms() {
-    for (const r of getData()) {
-      if (r.card.dataset.dirty !== 'true') continue;
+    return roomCards().map(card => {
 
-      const missing = [];
-      if (!r.name) missing.push('Room name');
-      if (!r.occupant) missing.push('Customer name');
-      if (!r.date) missing.push('Valid vacating date');
-      if (!r.time) missing.push('Valid vacating time');
+      const payment = getPaymentData(card);
 
-      if (missing.length) {
-        alert(`Please complete ${missing.join(', ')} for this room.`);
-        const first = r.card.querySelector(
-          !r.name ? '.room-name' :
-          !r.occupant ? '.occupant' :
-          !r.date ? '.checkout-day' : '.checkout-hour'
-        );
-        first.focus();
-        r.card.scrollIntoView({behavior:'smooth',block:'center'});
-        return false;
-      }
+      return {
+        card,
+        name: roomName(card),
+        occupant: card.querySelector('.occupant').value.trim(),
+        date: card.querySelector('.checkout-date').value,
+        time: card.querySelector('.checkout-time').value,
+        payment
+      };
 
-      if (r.card.querySelector('.payment-enabled').checked) {
-        const p = r.collection;
-        if (!p || !Number.isFinite(p.amount) || p.amount <= 0 || !p.type) {
-          alert(`Please enter a valid pending amount and collection deadline for ${r.name}.`);
-          r.card.querySelector('.pending-amount').focus();
-          r.card.scrollIntoView({behavior:'smooth',block:'center'});
-          return false;
-        }
-        if (['tomorrow','custom'].includes(p.type) && (!p.date || !p.time)) {
-          alert(`Please complete the collection date and time for ${r.name}.`);
-          r.card.querySelector('.collect-date').focus();
-          r.card.scrollIntoView({behavior:'smooth',block:'center'});
-          return false;
-        }
-      }
-    }
-    return true;
-  }
-
-  function updateSummary() {
-    const data = getData();
-    const occupied = data.filter(r => r.occupant);
-    const vacant = data.filter(r => !r.occupant);
-
-    document.getElementById('totalStat').textContent = data.length;
-    document.getElementById('occupiedStat').textContent = occupied.length;
-    document.getElementById('vacantStat').textContent = vacant.length;
-
-    roomCards().forEach(card => {
-      const hasOccupant = !!card.querySelector('.occupant').value.trim();
-      const status = card.querySelector('.status');
-      status.textContent = hasOccupant ? 'Occupied' : 'Vacant';
-      status.classList.toggle('occupied',hasOccupant);
     });
   }
 
   function formatDate(date) {
+
     if (!date) return '';
-    return new Date(date+'T00:00:00').toLocaleDateString('en-IN',{
-      day:'2-digit',month:'short',year:'numeric'
+
+    const d = new Date(date + 'T00:00:00');
+
+    return d.toLocaleDateString('en-GB', {
+      day:'2-digit',
+      month:'short',
+      year:'numeric'
     });
   }
 
-  function formatReportDate() {
-    const d = new Date(reportDateInput.value+'T00:00:00');
-    return d.toLocaleDateString('en-IN',{
-      weekday:'long',day:'2-digit',month:'long',year:'numeric'
+  function formatReportDate(date) {
+
+    const d = new Date(date + 'T00:00:00');
+
+    const weekday = d.toLocaleDateString('en-GB', {
+      weekday:'long'
     });
+
+    const formatted = d.toLocaleDateString('en-GB', {
+      day:'2-digit',
+      month:'short',
+      year:'numeric'
+    });
+
+    return `${weekday}, ${formatted}`;
   }
 
-  function buildMessage(data) {
+  function formatTime(time) {
+
+    if (!time) return '';
+
+    const parts = time.split(':');
+    let hour = Number(parts[0]);
+    const minute = parts[1];
+
+    const ampm = hour >= 12 ? 'PM' : 'AM';
+
+    hour = hour % 12;
+    if (hour === 0) hour = 12;
+
+    return `${String(hour).padStart(2, '0')}:${minute} ${ampm}`;
+  }
+
+  function updateSummary() {
+
+    const data = getData();
+
     const occupied = data.filter(r => r.occupant);
     const vacant = data.filter(r => !r.occupant);
 
-    const lines = [
-      '*ROOM REPORT*',
-      `📅 ${formatReportDate()}`,
-      '',
-      `🟢 Occupied: ${occupied.length}`,
-      `⚪ Vacant: ${vacant.length}`,
-      '',
-      '━━━━━━━━━━━━━━━━━━',
-      '*OCCUPIED ROOMS*',
-      ''
-    ];
+    const selectedDate = reportDateInput.value;
 
-    occupied.forEach(r => {
-      lines.push(`*${r.name}* – ${r.occupant}`);
-      lines.push(`📅 Vacating: ${formatDate(r.date)} | ${r.time}`);
+    const checkouts = occupied.filter(r => r.date === selectedDate).length;
 
-      if (r.collection) {
-        const p = r.collection;
-        lines.push(`${p.urgent ? '🔴' : '🟠'} *Payment pending: ${money(p.amount)}*`);
-        lines.push(`Collect by: ${p.label}`);
-      }
-      lines.push('');
+    document.getElementById('totalStat').textContent = data.length;
+    document.getElementById('occupiedStat').textContent = occupied.length;
+    document.getElementById('vacantStat').textContent = vacant.length;
+    document.getElementById('checkoutStat').textContent = checkouts;
+
+    roomCards().forEach(card => {
+
+      const hasOccupant =
+        !!card.querySelector('.occupant').value.trim();
+
+      const status = card.querySelector('.status');
+
+      status.textContent = hasOccupant ? 'Occupied' : 'Vacant';
+      status.classList.toggle('occupied', hasOccupant);
+
     });
-
-    lines.push('━━━━━━━━━━━━━━━━━━','*VACANT ROOMS*','');
-
-    if (vacant.length) vacant.forEach(r => lines.push(`🏠 ${r.name}`));
-    else lines.push('No vacant rooms.');
-
-    return lines.join('\n');
   }
 
-  function buildVisualReport(data) {
-    const occupied = data.filter(r => r.occupant);
-    const vacant = data.filter(r => !r.occupant);
+  function validateRooms() {
 
-    const rows = occupied.length ? occupied.map(r => {
-      let payment = '—';
-      let paymentClass = '';
-      let collectBy = '—';
+    const data = getData();
 
-      if (r.collection) {
-        payment = money(r.collection.amount);
-        paymentClass = r.collection.urgent ? 'urgent' : 'normal';
-        collectBy = r.collection.label;
+    for (const room of data) {
+
+      // An untouched room is allowed to remain blank.
+      if (room.card.dataset.dirty !== 'true') continue;
+
+      const missing = [];
+
+      if (!room.name) missing.push('Room name');
+      if (!room.occupant) missing.push('Customer name');
+      if (!room.date) {
+        missing.push('Vacating date');
+      } else {
+        const date = new Date(room.date + 'T00:00:00');
+
+        if (Number.isNaN(date.getTime()) ||
+            date.toISOString().slice(0, 10) !== room.date) {
+          missing.push('Valid vacating date');
+        }
       }
 
-      return `
-        <tr>
-          <td><strong>${escapeHtml(r.name)}</strong></td>
-          <td>${escapeHtml(r.occupant)}</td>
-          <td>${formatDate(r.date)}</td>
-          <td>${escapeHtml(r.time)}</td>
-          <td class="payment-cell ${paymentClass}">${payment}</td>
-          <td class="collect-cell">${escapeHtml(collectBy)}</td>
-        </tr>
-      `;
-    }).join('') : `<tr><td colspan="6" class="empty">No occupied rooms.</td></tr>`;
+      if (!room.time) missing.push('Vacating time');
 
-    const vacantHtml = vacant.length
-      ? vacant.map(r => `<span class="vacant-chip">${escapeHtml(r.name || 'Room')}</span>`).join('')
-      : '<span class="empty">No vacant rooms.</span>';
+      if (room.payment) {
 
-    visualReport.innerHTML = `
-      <div class="report-head">
-        <h2>ROOM REPORT</h2>
-        <div class="report-date">📅 ${escapeHtml(formatReportDate())}</div>
-      </div>
+        if (!Number.isFinite(room.payment.amount) ||
+            room.payment.amount <= 0) {
+          missing.push('Valid pending payment amount');
+        }
 
-      <div class="report-summary">
-        <div class="report-stat"><strong>${data.length}</strong><span>Total Rooms</span></div>
-        <div class="report-stat"><strong>${occupied.length}</strong><span>Occupied</span></div>
-        <div class="report-stat"><strong>${vacant.length}</strong><span>Vacant</span></div>
-      </div>
+        if (room.payment.type === 'tomorrow' &&
+            !room.card.querySelector('.collection-time').value) {
+          missing.push('Payment collection time');
+        }
 
-      <div class="section-title">OCCUPIED ROOMS</div>
-      <div class="table-scroll">
-        <table class="report-table">
-          <thead>
-            <tr>
-              <th>Room</th>
-              <th>Customer Name</th>
-              <th>Vacating Date</th>
-              <th>Vacating Time</th>
-              <th>Payment Pending</th>
-              <th>Collect By</th>
-            </tr>
-          </thead>
-          <tbody>${rows}</tbody>
-        </table>
-      </div>
+        if (room.payment.type === 'custom') {
 
-      <div class="section-title">VACANT ROOMS</div>
-      <div class="vacant-list">${vacantHtml}</div>
-    `;
-  }
+          if (!room.card.querySelector('.collection-date').value) {
+            missing.push('Custom collection date');
+          }
 
-  document.getElementById('createReportBtn').addEventListener('click',() => {
+          if (!room.card.querySelector('.collection-custom-time-input').value) {
+            missing.push('Custom collection time');
+          }
+        }
+      }
+
+      if (missing.length) {
+
+        alert(
+          `${room.name || 'This room'} is incomplete.\n\nPlease enter:\n• ` +
+          missing.join('\n• ')
+        );
+
+        let firstMissing = null;
+
+        if (!room.name) {
+          firstMissing = room.card.querySelector('.room-name');
+        } else if (!room.occupant) {
+          firstMissing = room.card.querySelector('.occupant');
+        } else if (!room.date) {
+          firstMissing = room.card.querySelector('.checkout-date');
+        } else if (!room.time) {
+          firstMissing = room.card.querySelector('.checkout-time');
+        } else if (room.payment) {
+          if (!Number.isFinite(room.payment.amount) || room.payment.amount <= 0) {
+            firstMissing = room.card.querySelector('.payment-amount');
+          } else if (room.payment.type === 'tomorrow' &&
+                     !room.card.querySelector('.collection-time').value) {
+            firstMissing = room.card.querySelector('.collection-time');
+          } else if (room.payment.type === 'custom') {
+            if (!room.card.querySelector('.collection-date').value) {
+              firstMissing = room.card.querySelector('.collection-date');
+            } else {
+              firstMissing = room.card.querySelector('.collection-custom-time-input');
+            }
+          }
+        }
+
+        if (firstMissing) {
+          firstMissing.focus();
+          firstMissing.scrollIntoView({
+            behavior:'smooth',
+            block:'center'
+          });
+        }
+
+        return false;
+      }
+    }
+
     if (!reportDateInput.value) {
       alert('Please select the report date.');
       reportDateInput.focus();
-      return;
+      return false;
     }
+
+    return true;
+  }
+
+  function buildImageReport() {
+
+    const data = getData();
+
+    const occupied = data.filter(r => r.occupant);
+    const vacant = data.filter(r => !r.occupant);
+
+    const selectedDate = reportDateInput.value;
+
+    document.getElementById('imageReportDate').textContent =
+      formatReportDate(selectedDate);
+
+    document.getElementById('imageTotal').textContent = data.length;
+    document.getElementById('imageOccupied').textContent = occupied.length;
+    document.getElementById('imageVacant').textContent = vacant.length;
+
+    const rows = document.getElementById('imageOccupiedRows');
+    rows.innerHTML = '';
+
+    if (!occupied.length) {
+
+      rows.innerHTML = `
+        <tr>
+          <td colspan="4" class="no-rooms">No occupied rooms.</td>
+        </tr>
+      `;
+
+    } else {
+
+      occupied.forEach(room => {
+
+        const mainRow = document.createElement('tr');
+
+        mainRow.innerHTML = `
+          <td class="room-name-report">${escapeHtml(room.name)}</td>
+          <td>${escapeHtml(room.occupant)}</td>
+          <td>${escapeHtml(formatDate(room.date))}</td>
+          <td>${escapeHtml(formatTime(room.time))}</td>
+        `;
+
+        rows.appendChild(mainRow);
+
+        // Add a separate payment reminder directly below this room.
+        if (room.payment) {
+
+          const paymentRow = document.createElement('tr');
+          paymentRow.className = 'payment-row';
+
+          const colourClass = room.payment.urgent ? 'red' : 'amber';
+
+          paymentRow.innerHTML = `
+            <td colspan="4">
+              <div class="payment-reminder ${colourClass}">
+                <span class="payment-amount">
+                  PAYMENT PENDING: ${escapeHtml(
+                    room.payment.amount.toLocaleString('en-IN', {
+                      minimumFractionDigits:2,
+                      maximumFractionDigits:2
+                    })
+                  )} 
+                </span>
+                <span class="payment-deadline">
+                  Collect by: ${escapeHtml(room.payment.deadline)}
+                </span>
+              </div>
+            </td>
+          `;
+
+          rows.appendChild(paymentRow);
+        }
+      });
+    }
+
+    const vacantContainer = document.getElementById('imageVacantRooms');
+    vacantContainer.innerHTML = '';
+
+    if (!vacant.length) {
+
+      vacantContainer.innerHTML =
+        '<div class="no-rooms">No vacant rooms.</div>';
+
+    } else {
+
+      vacant.forEach(room => {
+
+        const chip = document.createElement('div');
+        chip.className = 'vacant-chip';
+        chip.textContent = room.name;
+
+        vacantContainer.appendChild(chip);
+      });
+    }
+  }
+
+  async function createImage() {
 
     if (!validateRooms()) return;
 
-    const data = getData();
-    buildVisualReport(data);
-
-    latestMessage = buildMessage(data);
-    messagePreview.textContent = latestMessage;
-
-    reportReady = true;
-    document.getElementById('shareMessageBtn').disabled = false;
-    document.getElementById('shareImageBtn').disabled = false;
-  });
-
-  document.getElementById('shareMessageBtn').addEventListener('click',() => {
-    if (!reportReady || !latestMessage) return;
-
-    window.open(
-      'https://wa.me/?text='+encodeURIComponent(latestMessage),
-      '_blank'
-    );
-  });
-
-  document.getElementById('shareImageBtn').addEventListener('click',async () => {
-    if (!reportReady) return;
-
     if (typeof html2canvas === 'undefined') {
-      alert('Image generator could not be loaded. Please check your internet connection.');
+      alert('The image generator could not load. Please check your internet connection and reload the page.');
       return;
     }
 
-    const button = document.getElementById('shareImageBtn');
-    button.disabled = true;
-    button.textContent = 'Preparing image...';
+    createButton.disabled = true;
+    createButton.textContent = 'Creating Image...';
 
     try {
-      const canvas = await html2canvas(visualReport,{
-        scale:2,
+
+      updateSummary();
+      buildImageReport();
+
+      const report = document.getElementById('reportCapture');
+
+      // Allow the browser to finish laying out the report.
+      await new Promise(resolve => requestAnimationFrame(resolve));
+
+      const canvas = await html2canvas(report, {
         backgroundColor:'#ffffff',
-        useCORS:true
+        scale:2,
+        useCORS:true,
+        logging:false
       });
 
-      const blob = await new Promise(resolve => canvas.toBlob(resolve,'image/png'));
+      const blob = await new Promise(resolve => {
+        canvas.toBlob(resolve, 'image/png');
+      });
 
-      if (!blob) throw new Error('Could not create image.');
-
-      const file = new File([blob],'room-report.png',{type:'image/png'});
-
-      if (navigator.canShare && navigator.canShare({files:[file]})) {
-        await navigator.share({
-          files:[file],
-          title:'Room Report'
-        });
-      } else {
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'room-report.png';
-        a.click();
-        URL.revokeObjectURL(url);
+      if (!blob) {
+        throw new Error('Could not create the PNG image.');
       }
+
+      generatedBlob = blob;
+
+      generatedFile = new File(
+        [blob],
+        `Room-Report-${reportDateInput.value}.png`,
+        {type:'image/png'}
+      );
+
+      const imageUrl = URL.createObjectURL(blob);
+
+      const imageElement = document.getElementById('generatedImage');
+
+      if (imageElement.dataset.oldUrl) {
+        URL.revokeObjectURL(imageElement.dataset.oldUrl);
+      }
+
+      imageElement.src = imageUrl;
+      imageElement.dataset.oldUrl = imageUrl;
+
+      document.getElementById('imagePreview').classList.add('show');
+
+      shareButton.disabled = false;
+      downloadButton.disabled = false;
+
+      document.getElementById('imagePreview').scrollIntoView({
+        behavior:'smooth',
+        block:'nearest'
+      });
+
     } catch (error) {
-      if (error.name !== 'AbortError') {
-        alert('Unable to share the image. Please try again.');
-      }
+
+      console.error(error);
+
+      alert(
+        'Unable to create the image. Please try again.\n\n' +
+        (error.message || '')
+      );
+
+      invalidateImage();
+
     } finally {
-      button.disabled = false;
-      button.textContent = 'Share Image';
+
+      createButton.disabled = false;
+      createButton.textContent = 'Create Image';
     }
+  }
+
+  async function shareImage() {
+
+    if (!generatedFile || !generatedBlob) return;
+
+    try {
+
+      if (
+        navigator.share &&
+        navigator.canShare &&
+        navigator.canShare({files:[generatedFile]})
+      ) {
+
+        await navigator.share({
+          files:[generatedFile],
+          title:'Room Report',
+          text:'Daily Room Report'
+        });
+
+      } else {
+
+        alert(
+          'Image sharing is not supported by this browser. ' +
+          'Please use Download Image and share the saved picture.'
+        );
+      }
+
+    } catch (error) {
+
+      if (error.name !== 'AbortError') {
+        alert('Unable to open the sharing menu. Please try again.');
+      }
+    }
+  }
+
+  function downloadImage() {
+
+    if (!generatedBlob) return;
+
+    const url = URL.createObjectURL(generatedBlob);
+    const link = document.createElement('a');
+
+    link.href = url;
+    link.download = `Room-Report-${reportDateInput.value}.png`;
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  }
+
+  // Generate the requested number of rooms.
+
+  document.getElementById('generateBtn').addEventListener('click', () => {
+
+    const count = Number.parseInt(countInput.value, 10);
+
+    if (!Number.isInteger(count) || count < 1 || count > 200) {
+      alert('Please enter a number of rooms between 1 and 200.');
+      return;
+    }
+
+    if (!confirm('Generate ' + count + ' rooms? Existing room entries will be cleared.')) {
+      return;
+    }
+
+    roomsEl.innerHTML = '';
+    nextId = 1;
+
+    for (let i = 1; i <= count; i++) {
+      makeRoom(`Room ${i}`);
+    }
+
+    updateRoomLabels();
+    updateSummary();
+    invalidateImage();
   });
 
-  document.getElementById('addRoomBtn').addEventListener('click',() => {
-    makeRoom(`Room ${roomCards().length+1}`);
-    invalidateReport();
+  // Add another room.
+
+  document.getElementById('addRoomBtn').addEventListener('click', () => {
+
+    makeRoom(`Room ${roomCards().length + 1}`);
+
+    updateRoomLabels();
+    updateSummary();
+    invalidateImage();
   });
 
-  reportDateInput.addEventListener('change',() => {
-    updateDayLabel();
-    invalidateReport();
+  // Report date changes invalidate the previous image.
+
+  reportDateInput.addEventListener('change', () => {
+    updateSummary();
+    invalidateImage();
   });
+
+  // Image buttons.
+
+  createButton.addEventListener('click', createImage);
+  shareButton.addEventListener('click', shareImage);
+  downloadButton.addEventListener('click', downloadImage);
+
+  // Initial setup: today's date and nine rooms.
 
   reportDateInput.value = localISODate();
-  updateDayLabel();
 
-  for (let i=1;i<=9;i++) makeRoom(`Room ${i}`);
+  for (let i = 1; i <= 9; i++) {
+    makeRoom(`Room ${i}`);
+  }
 
+  updateRoomLabels();
   updateSummary();
+
 })();
 </script>
+
 </body>
 </html>
