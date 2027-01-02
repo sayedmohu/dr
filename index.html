@@ -424,200 +424,31 @@ button:disabled {
   background:white;
 }
 
-/* Report image */
+/* Report image: narrow and upright for WhatsApp on a phone */
 
-#reportCapture {
-  position:absolute;
-  left:-10000px;
-  top:0;
-  width:760px;
-  padding:30px;
-  background:#fff;
-  color:#24313a;
-  font-family:Arial,Helvetica,sans-serif;
-}
-
-.report-header {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-  padding-bottom:17px;
-  border-bottom:2px solid #dcebe8;
-}
-
-.report-heading {
-  font-size:25px;
-  font-weight:800;
-  color:#286f6b;
-  letter-spacing:-.5px;
-}
-
-.report-date {
-  margin-top:6px;
-  color:#65777b;
-  font-size:14px;
-}
-
-.report-date-badge {
-  padding:9px 13px;
-  border-radius:9px;
-  background:#edf6f4;
-  color:#286f6b;
-  text-align:center;
-  font-size:13px;
-  font-weight:700;
-}
-
-.report-summary {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:10px;
-  margin:19px 0;
-}
-
-.report-stat {
-  padding:12px;
-  border:1px solid #e7edee;
-  border-radius:9px;
-  background:#f8fafb;
-  text-align:center;
-}
-
-.report-stat strong {
-  display:block;
-  font-size:23px;
-  color:#286f6b;
-}
-
-.report-stat span {
-  display:block;
-  margin-top:4px;
-  color:#718096;
-  font-size:12px;
-}
-
-.report-section-title {
-  margin:21px 0 10px;
-  color:#286f6b;
-  font-size:15px;
-  font-weight:800;
-  letter-spacing:.2px;
-}
-
-.report-table {
-  width:100%;
-  border-collapse:collapse;
-  table-layout:fixed;
-}
-
-.report-table th {
-  padding:11px 9px;
-  background:#edf5f3;
-  color:#356c68;
-  text-align:left;
-  font-size:12px;
-  border-bottom:1px solid #dce8e5;
-}
-
-.report-table td {
-  padding:12px 9px;
-  border-bottom:1px solid #e9eeee;
-  color:#34434b;
-  font-size:13px;
-  vertical-align:top;
-  overflow-wrap:anywhere;
-}
-
-.report-table th:nth-child(1),
-.report-table td:nth-child(1) {
-  width:16%;
-}
-
-.report-table th:nth-child(2),
-.report-table td:nth-child(2) {
-  width:30%;
-}
-
-.report-table th:nth-child(3),
-.report-table td:nth-child(3) {
-  width:27%;
-}
-
-.report-table th:nth-child(4),
-.report-table td:nth-child(4) {
-  width:27%;
-}
-
-.payment-report-row td {
-  padding:0 9px 11px;
-  border-bottom:1px solid #e9eeee;
-}
-
-.payment-reminder {
-  display:flex;
-  align-items:flex-start;
-  justify-content:space-between;
-  gap:12px;
-  padding:10px 12px;
-  border-radius:7px;
-  background:#fff1d2;
-  color:#68440b;
-  font-size:12px;
-  line-height:1.45;
-}
-
-.payment-reminder.urgent {
-  background:#ef4444;
-  color:#fff;
-}
-
-.payment-reminder strong {
-  font-size:12px;
-}
-
-.payment-reminder .payment-amount {
-  white-space:nowrap;
-  font-weight:800;
-  font-size:13px;
-}
-
-.vacant-section {
-  margin-top:22px;
-}
-
-.vacant-chips {
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-}
-
-.vacant-chip {
-  display:inline-block;
-  padding:7px 11px;
-  border-radius:7px;
-  background:#edf5f3;
-  color:#39736e;
-  font-size:12px;
-  font-weight:700;
-}
-
-.no-rooms {
-  padding:13px;
-  border:1px dashed #d5e1df;
-  border-radius:8px;
-  color:#718096;
-  font-size:13px;
-}
-
-.report-footer {
-  margin-top:24px;
-  padding-top:12px;
-  border-top:1px solid #e7eeee;
-  color:#94a3a8;
-  text-align:center;
-  font-size:10px;
-}
+#reportCapture{position:absolute;left:-10000px;top:0;width:420px;padding:20px;background:#fff;color:#24313a;border:1px solid #e5e9ed;font-family:Arial,Helvetica,sans-serif}
+.report-header{padding-bottom:16px;border-bottom:2px solid #dcebe8}
+.report-heading{font-size:28px;font-weight:700;color:#286f6b}
+.report-date{margin-top:6px;color:#65777b;font-size:16px}
+.report-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
+.report-stat{padding:15px 4px;border-radius:10px;background:#f0f6f5;text-align:center}
+.report-stat strong{display:block;font-size:27px;color:#286f6b}
+.report-stat span{display:block;margin-top:5px;color:#65777b;font-size:14px}
+.report-section-title{margin:20px 0 10px;padding:13px 15px;border-radius:9px;background:#eaf5f3;color:#286f6b;font-size:16px;font-weight:700}
+.report-table{width:100%;border-collapse:collapse;table-layout:fixed}
+.report-table th{padding:12px 7px;background:#f7f9f9;color:#56666c;text-align:left;font-size:14px;border-bottom:1px solid #dce8e5}
+.report-table td{padding:13px 7px;border-bottom:1px solid #e9eeee;font-size:15px;line-height:1.4;vertical-align:top;overflow-wrap:anywhere}
+.report-table th:nth-child(1){width:27%}
+.report-table th:nth-child(2){width:41%}
+.report-table th:nth-child(3){width:32%}
+.report-time{color:#65777b;font-size:14px}
+.report-table .payment-report-row td{padding:8px 0}
+.payment-reminder{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:7px;background:#fff1d2;color:#68440b;font-size:14px;line-height:1.45}
+.payment-reminder.urgent{background:#ef4444;color:#fff}
+.payment-reminder .payment-amount{white-space:nowrap;font-weight:800;font-size:16px}
+.vacant-chips{display:flex;flex-wrap:wrap;gap:10px}
+.vacant-chip{padding:10px 15px;border-radius:9px;background:#edf5f3;color:#39736e;font-size:15px}
+.no-rooms{padding:13px;border:1px dashed #d5e1df;border-radius:8px;color:#718096;font-size:14px}
 
 @media(max-width:650px) {
   .wrap {
@@ -674,7 +505,7 @@ button:disabled {
       <h1>Room Report</h1>
       <div class="subtitle">Daily room details and payment reminders</div>
     </div>
-    <div class="page-version">Version 1.2</div>
+    <div class="page-version">Version 1.3</div>
   </header>
 
   <section class="card">
@@ -779,8 +610,6 @@ button:disabled {
       <div class="report-heading">ROOM REPORT</div>
       <div class="report-date" id="captureDate"></div>
     </div>
-
-    <div class="report-date-badge" id="captureWeekday"></div>
   </div>
 
   <div class="report-summary">
@@ -807,8 +636,7 @@ button:disabled {
       <tr>
         <th>Room</th>
         <th>Customer Name</th>
-        <th>Vacating Date</th>
-        <th>Vacating Time</th>
+        <th>Vacating</th>
       </tr>
     </thead>
 
@@ -818,10 +646,6 @@ button:disabled {
   <div class="vacant-section">
     <div class="report-section-title">VACANT ROOMS</div>
     <div class="vacant-chips" id="captureVacantRooms"></div>
-  </div>
-
-  <div class="report-footer">
-    ROOM REPORT
   </div>
 
 </div>
@@ -1441,16 +1265,8 @@ button:disabled {
     const reportDate = getReportDate();
 
     document.getElementById('captureDate').textContent =
-      reportDate.toLocaleDateString('en-GB',{
-        day:'2-digit',
-        month:'long',
-        year:'numeric'
-      });
-
-    document.getElementById('captureWeekday').textContent =
-      reportDate.toLocaleDateString('en-GB',{
-        weekday:'long'
-      });
+      '📅 ' + reportDate.toLocaleDateString('en-GB',{weekday:'long'}) + ', ' +
+      reportDate.toLocaleDateString('en-GB',{day:'2-digit',month:'long',year:'numeric'});
 
     document.getElementById('captureTotal').textContent = data.length;
     document.getElementById('captureOccupied').textContent = occupied.length;
@@ -1466,8 +1282,8 @@ button:disabled {
       row.innerHTML = `
         <td><strong>${escapeHtml(room.name || 'Room')}</strong></td>
         <td>${escapeHtml(room.occupant)}</td>
-        <td>${escapeHtml(formatDate(room.date))}</td>
-        <td>${escapeHtml(room.time)}</td>
+        <td>${escapeHtml(formatDate(room.date))}<br>
+          <span class="report-time">${escapeHtml(room.time)}</span></td>
       `;
 
       rows.appendChild(row);
@@ -1495,7 +1311,7 @@ button:disabled {
         `;
 
         const cell = document.createElement('td');
-        cell.colSpan = 4;
+        cell.colSpan = 3;
         cell.appendChild(reminder);
 
         paymentRow.appendChild(cell);
@@ -1508,7 +1324,7 @@ button:disabled {
       const row = document.createElement('tr');
       const cell = document.createElement('td');
 
-      cell.colSpan = 4;
+      cell.colSpan = 3;
       cell.innerHTML = '<div class="no-rooms">No occupied rooms.</div>';
 
       row.appendChild(cell);
@@ -1560,7 +1376,7 @@ button:disabled {
       const capture = document.getElementById('reportCapture');
 
       const canvas = await html2canvas(capture,{
-        scale:2,
+        scale:3,
         backgroundColor:'#ffffff',
         useCORS:true
       });
