@@ -42,6 +42,21 @@ body {
   padding:24px 16px 50px;
 }
 
+.page-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:12px;
+  margin-bottom:20px;
+}
+
+.page-version {
+  flex-shrink:0;
+  color:var(--muted);
+  font-size:12px;
+  font-weight:700;
+}
+
 h1 {
   margin:0;
   font-size:25px;
@@ -604,13 +619,6 @@ button:disabled {
   font-size:10px;
 }
 
-.report-version {
-  margin-top:6px;
-  color:#aab4b8;
-  font-size:9px;
-  letter-spacing:.3px;
-}
-
 @media(max-width:650px) {
   .wrap {
     padding:17px 11px 35px;
@@ -661,9 +669,12 @@ button:disabled {
 
 <div class="wrap">
 
-  <header style="margin-bottom:20px;">
-    <h1>Room Report</h1>
-    <div class="subtitle">Daily room details and payment reminders</div>
+  <header class="page-header">
+    <div>
+      <h1>Room Report</h1>
+      <div class="subtitle">Daily room details and payment reminders</div>
+    </div>
+    <div class="page-version">Version 1.2</div>
   </header>
 
   <section class="card">
@@ -811,7 +822,6 @@ button:disabled {
 
   <div class="report-footer">
     ROOM REPORT
-    <div class="report-version">Version 1.1</div>
   </div>
 
 </div>
